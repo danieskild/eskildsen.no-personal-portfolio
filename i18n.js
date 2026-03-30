@@ -6,6 +6,7 @@ const translations = {
     "nav.experience": "Erfaring",
     "nav.skills": "Ferdigheter",
     "nav.education": "Utdanning",
+    "nav.finance": "Finans",
     "nav.booking": "Book tid",
     "nav.contact": "Kontakt",
 
@@ -228,6 +229,7 @@ const translations = {
     "nav.experience": "Experience",
     "nav.skills": "Skills",
     "nav.education": "Education",
+    "nav.finance": "Finance",
     "nav.booking": "Book a meeting",
     "nav.contact": "Contact",
 

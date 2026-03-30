@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="no" data-lang="no" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="FancyDETRANSPARENT.png">
+<title>Finansoversikt | Daniel Eskildsen</title>
+<meta name="description" content="Personlig finansoversikt basert på beholdning.csv.">
+
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+<script src="./i18n.js"></script>
+
+<style>
+.finance-page {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(96px, 12vw, 132px);
+  padding-bottom: var(--space-20);
+}
+
+.finance-container {
+  width: min(var(--content-wide), 94vw);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-10);
+}
+
+.finance-hero {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.finance-hero .hero__name {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+}
+
+.finance-subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.finance-badge {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklch, var(--color-primary) 16%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-primary) 45%, var(--color-divider));
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.finance-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.finance-stats .stat {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  min-height: 126px;
+}
+
+.finance-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.chart-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+
+.chart-card h3 {
+  margin: 0 0 var(--space-4) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: 0.02em;
+}
+
+.chart-wrap {
+  height: clamp(250px, 32vw, 380px);
+  position: relative;
+}
+
+.finance-table-area {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.finance-toolbar {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.finance-toolbar input {
+  width: min(360px, 100%);
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.finance-table-wrap {
+  overflow-x: auto;
+}
+
+.finance-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 920px;
+}
+
+.finance-table th,
+.finance-table td {
+  text-align: left;
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--color-divider);
+  vertical-align: middle;
+}
+
+.finance-table th {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.finance-table td {
+  font-size: var(--text-sm);
+}
+
+.finance-table tbody tr:hover {
+  background: color-mix(in oklch, var(--color-primary) 6%, transparent);
+}
+
+.col-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.currency-badge {
+  border-radius: var(--radius-full);
+  padding: 0.2rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.currency-nok {
+  background: color-mix(in oklch, var(--color-primary) 20%, transparent);
+  color: var(--color-primary);
+  border-color: color-mix(in oklch, var(--color-primary) 50%, var(--color-divider));
+}
+
+.currency-sek {
+  background: color-mix(in oklch, var(--color-accent) 20%, transparent);
+  color: var(--color-accent);
+  border-color: color-mix(in oklch, var(--color-accent) 50%, var(--color-divider));
+}
+
+.currency-usd {
+  background: color-mix(in oklch, #34d399 20%, transparent);
+  color: #34d399;
+  border-color: color-mix(in oklch, #34d399 50%, var(--color-divider));
+}
+
+.return-badge {
+  display: inline-block;
+  border-radius: var(--radius-full);
+  padding: 0.22rem 0.62rem;
+  font-weight: 700;
+}
+
+.return-pos {
+  color: #34d399;
+  background: color-mix(in oklch, #34d399 20%, transparent);
+}
+
+.return-neg {
+  color: #f87171;
+  background: color-mix(in oklch, #f87171 20%, transparent);
+}
+
+.share-cell {
+  min-width: 160px;
+}
+
+.share-track {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-divider);
+  overflow: hidden;
+  position: relative;
+}
+
+.share-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+.share-label {
+  margin-top: 0.3rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.empty-row td {
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.disclaimer {
+  background: var(--color-surface);
+  border: 1px solid color-mix(in oklch, #f59e0b 30%, var(--color-divider));
+  color: var(--color-text-muted);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 980px) {
+  .finance-stats,
+  .finance-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .finance-toolbar input {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+<div class="custom-cursor" id="cursor"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav__logo" aria-label="Daniel Eskildsen">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-label="DE logo">
+      <rect width="36" height="36" rx="8" fill="currentColor" opacity="0.1"/>
+      <path d="M8 8h8c5.5 0 10 4.5 10 10s-4.5 10-10 10H8V8z" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M22 8h6M22 18h6M22 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="nav__logo-text">eskildsen</span>
+  </a>
+
+  <ul class="nav__links" role="list">
+    <li><a href="/#om" data-i18n="nav.about">Om meg</a></li>
+    <li><a href="/#erfaring" data-i18n="nav.experience">Erfaring</a></li>
+    <li><a href="/#ferdigheter" data-i18n="nav.skills">Ferdigheter</a></li>
+    <li><a href="/#utdanning" data-i18n="nav.education">Utdanning</a></li>
+    <li><a href="/#prosjekter" data-i18n="nav.travel">Prosjekter</a></li>
+    <li><a href="/finance" data-i18n="nav.finance">Finans</a></li>
+    <li><a href="/#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+  </ul>
+
+  <div class="nav__actions">
+    <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch to English">EN</button>
+    <button class="theme-toggle" data-theme-toggle aria-label="Bytt til lyst modus">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+    <button class="nav__hamburger" id="hamburger" data-i18n-aria="hamburger.label" aria-label="Meny">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/#om" class="mobile-menu__link" data-i18n="nav.about">Om meg</a>
+  <a href="/#erfaring" class="mobile-menu__link" data-i18n="nav.experience">Erfaring</a>
+  <a href="/#ferdigheter" class="mobile-menu__link" data-i18n="nav.skills">Ferdigheter</a>
+  <a href="/#utdanning" class="mobile-menu__link" data-i18n="nav.education">Utdanning</a>
+  <a href="/#prosjekter" class="mobile-menu__link" data-i18n="nav.travel">Prosjekter</a>
+  <a href="/finance" class="mobile-menu__link" data-i18n="nav.finance">Finans</a>
+  <a href="/#kontakt" class="mobile-menu__link" data-i18n="nav.contact">Kontakt</a>
+  <button class="mobile-lang-toggle" onclick="toggleLanguage(); document.getElementById('hamburger').classList.remove('active'); document.getElementById('mobileMenu').classList.remove('active');">English</button>
+</div>
+
+<main class="finance-page">
+  <div class="finance-container">
+    <section class="finance-hero">
+      <h1 class="hero__name">Finansoversikt</h1>
+      <p class="finance-subtitle">Personlig aksjeportefølje</p>
+      <span class="finance-badge">
+        <i data-lucide="refresh-cw" style="width:14px;height:14px"></i>
+        Oppdateres ved nytt CSV-opplasting
+      </span>
+    </section>
+
+    <section class="finance-stats about__stats" id="summaryCards"></section>
+
+    <section class="finance-charts">
+      <article class="chart-card">
+        <h3>Porteføljefordeling</h3>
+        <div class="chart-wrap">
+          <canvas id="allocationChart" aria-label="Porteføljefordeling"></canvas>
+        </div>
+      </article>
+      <article class="chart-card">
+        <h3>Avkastning per posisjon (%)</h3>
+        <div class="chart-wrap">
+          <canvas id="returnChart" aria-label="Avkastning per posisjon"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="finance-table-area">
+      <div class="finance-toolbar">
+        <strong>Beholdning</strong>
+        <input type="search" id="tableSearch" placeholder="Søk etter aksje..." aria-label="Søk i beholdning">
+      </div>
+      <div class="finance-table-wrap">
+        <table class="finance-table">
+          <thead>
+            <tr>
+              <th data-sort="navn">Navn</th>
+              <th data-sort="antall">Antall</th>
+              <th data-sort="gav">GAV</th>
+              <th data-sort="kurs">Siste kurs</th>
+              <th data-sort="verdiNOK">Verdi NOK</th>
+              <th data-sort="avkastPct">Avkastning %</th>
+              <th data-sort="andel">Andel</th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      ⚠️ Dette er en personlig oversikt kun for illustrasjonsformål. Ingenting på denne siden er finansiell rådgivning.
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__left">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="currentColor" opacity="0.1"/>
+        <path d="M8 8h8c5.5 0 10 4.5 10 10s-4.5 10-10 10H8V8z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M22 8h6M22 18h6M22 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span data-i18n="footer.copy">&copy; 2026 Daniel Eskildsen. Bergen, Norge.</span>
+    </div>
+    <div class="footer__right">
+      <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">
+        Created with love and affection (and AI)
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+import * as THREE from 'three';
+
+(function initBackground() {
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  const particleCount = 800;
+  const positions = new Float32Array(particleCount * 3);
+  const velocities = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount * 3; i += 3) {
+    positions[i] = (Math.random() - 0.5) * 12;
+    positions[i + 1] = (Math.random() - 0.5) * 12;
+    positions[i + 2] = (Math.random() - 0.5) * 8;
+    velocities[i] = (Math.random() - 0.5) * 0.002;
+    velocities[i + 1] = (Math.random() - 0.5) * 0.002;
+    velocities[i + 2] = (Math.random() - 0.5) * 0.001;
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const material = new THREE.PointsMaterial({
+    size: 0.025,
+    color: new THREE.Color(0x4d7cff),
+    transparent: true,
+    opacity: 0.6,
+    sizeAttenuation: true
+  });
+
+  const particles = new THREE.Points(geometry, material);
+  scene.add(particles);
+
+  const linesMaterial = new THREE.LineBasicMaterial({
+    color: 0x4d7cff,
+    transparent: true,
+    opacity: 0.08
+  });
+
+  let linesGeometry = new THREE.BufferGeometry();
+  const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
+  scene.add(linesMesh);
+
+  let mouseX = 0;
+  let mouseY = 0;
+  document.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const pos = geometry.attributes.position.array;
+    for (let i = 0; i < pos.length; i += 3) {
+      pos[i] += velocities[i];
+      pos[i + 1] += velocities[i + 1];
+      pos[i + 2] += velocities[i + 2];
+
+      if (Math.abs(pos[i]) > 6) velocities[i] *= -1;
+      if (Math.abs(pos[i + 1]) > 6) velocities[i + 1] *= -1;
+      if (Math.abs(pos[i + 2]) > 4) velocities[i + 2] *= -1;
+    }
+    geometry.attributes.position.needsUpdate = true;
+
+    const linePositions = [];
+    const maxDist = 1.2;
+    for (let i = 0; i < particleCount; i++) {
+      for (let j = i + 1; j < Math.min(i + 30, particleCount); j++) {
+        const dx = pos[i * 3] - pos[j * 3];
+        const dy = pos[i * 3 + 1] - pos[j * 3 + 1];
+        const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
+        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (dist < maxDist) {
+          linePositions.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+          linePositions.push(pos[j * 3], pos[j * 3 + 1], pos[j * 3 + 2]);
+        }
+      }
+    }
+
+    linesGeometry.dispose();
+    linesGeometry = new THREE.BufferGeometry();
+    linesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+    linesMesh.geometry = linesGeometry;
+
+    particles.rotation.y += (mouseX * 0.3 - particles.rotation.y) * 0.02;
+    particles.rotation.x += (mouseY * 0.3 - particles.rotation.x) * 0.02;
+    linesMesh.rotation.copy(particles.rotation);
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  function updateThemeColors() {
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    material.color.set(isDark ? 0x4d7cff : 0x3358d4);
+    material.opacity = isDark ? 0.6 : 0.4;
+    linesMaterial.color.set(isDark ? 0x4d7cff : 0x3358d4);
+    linesMaterial.opacity = isDark ? 0.08 : 0.05;
+  }
+
+  const observer = new MutationObserver(updateThemeColors);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+
+<script>
+lucide.createIcons();
+
+const state = {
+  raw: [],
+  filtered: [],
+  sortKey: 'verdiNOK',
+  sortDir: 'desc',
+  search: '',
+  totalValue: 0
+};
+
+const charts = {
+  allocation: null,
+  returns: null
+};
+
+function toNumber(value) {
+  const normalized = String(value || '')
+    .replace(/\s+/g, '')
+    .replace('%', '')
+    .replace(',', '.');
+  const parsed = Number.parseFloat(normalized);
+  return Number.isFinite(parsed) ? parsed : NaN;
+}
+
+function splitHoldingLine(line) {
+  const tabCols = line.split('\t').map((col) => col.trim()).filter((col) => col.length > 0);
+  const spaceCols = line.split(/\s{2,}/).map((col) => col.trim()).filter((col) => col.length > 0);
+
+  if (tabCols.length === 11) return tabCols;
+  if (spaceCols.length === 11) return spaceCols;
+
+  if (tabCols.length > spaceCols.length) return tabCols;
+  return spaceCols;
+}
+
+async function loadHoldings() {
+  const res = await fetch('./beholdning.csv', { cache: 'no-store' });
+  if (!res.ok) {
+    throw new Error('Kunne ikke laste beholdning.csv');
+  }
+
+  const text = await res.text();
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+
+  if (lines.length < 2) return [];
+
+  const headerCols = splitHoldingLine(lines[0]);
+  if (headerCols.length !== 11) {
+    throw new Error('Ugyldig format i beholdning.csv');
+  }
+
+  const holdings = lines.slice(1).map((line) => {
+    const cols = splitHoldingLine(line);
+    if (cols.length !== 11) return null;
+
+    return {
+      navn: cols[0].trim(),
+      valuta: cols[1].trim().toUpperCase(),
+      antall: toNumber(cols[2]),
+      gav: toNumber(cols[3]),
+      idag: toNumber(cols[4]),
+      kurs: toNumber(cols[5]),
+      belning: toNumber(cols[6]) || 0,
+      verdi: toNumber(cols[7]),
+      verdiNOK: toNumber(cols[8]),
+      avkastPct: toNumber(cols[9]),
+      avkastNOK: toNumber(cols[10])
+    };
+  }).filter((h) => h && h.navn && !Number.isNaN(h.verdiNOK));
+
+  return holdings;
+}
+
+function formatCurrency(value) {
+  return new Intl.NumberFormat('nb-NO', {
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0
+  }).format(value) + ' kr';
+}
+
+function formatNumber(value, digits = 2) {
+  return new Intl.NumberFormat('nb-NO', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  }).format(value);
+}
+
+function getThemeTextColor() {
+  const style = getComputedStyle(document.documentElement);
+  return style.getPropertyValue('--color-text').trim() || '#e8e8ef';
+}
+
+function applyThemeToCharts() {
+  Chart.defaults.color = getThemeTextColor();
+  if (charts.allocation) charts.allocation.update();
+  if (charts.returns) charts.returns.update();
+}
+
+function renderSummary(holdings) {
+  const summaryRoot = document.getElementById('summaryCards');
+  const totalValue = holdings.reduce((sum, h) => sum + h.verdiNOK, 0);
+  state.totalValue = totalValue;
+
+  const sortedByReturn = [...holdings].sort((a, b) => b.avkastPct - a.avkastPct);
+  const best = sortedByReturn[0];
+  const worst = sortedByReturn[sortedByReturn.length - 1];
+
+  const cards = [
+    {
+      label: 'Totalverdi',
+      value: formatCurrency(totalValue)
+    },
+    {
+      label: 'Antall posisjoner',
+      value: String(holdings.length)
+    },
+    {
+      label: 'Beste posisjon',
+      value: best ? best.navn + ' (' + formatNumber(best.avkastPct, 2) + ' %)' : '-'
+    },
+    {
+      label: 'Verste posisjon',
+      value: worst ? worst.navn + ' (' + formatNumber(worst.avkastPct, 2) + ' %)' : '-'
+    }
+  ];
+
+  summaryRoot.innerHTML = cards.map((card) => (
+    '<article class="stat">' +
+      '<div class="stat__number">' + card.value + '</div>' +
+      '<div class="stat__label">' + card.label + '</div>' +
+    '</article>'
+  )).join('');
+}
+
+function renderCharts(holdings) {
+  const labels = holdings.map((h) => h.navn);
+
+  if (charts.allocation) charts.allocation.destroy();
+  if (charts.returns) charts.returns.destroy();
+
+  Chart.defaults.color = getThemeTextColor();
+
+  charts.allocation = new Chart(document.getElementById('allocationChart'), {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{
+        data: holdings.map((h) => h.verdiNOK),
+        backgroundColor: [
+          '#4d7cff', '#34d399', '#f0b429', '#f87171', '#22d3ee', '#a78bfa', '#fb7185', '#84cc16', '#f59e0b', '#60a5fa'
+        ],
+        borderWidth: 1,
+        borderColor: getComputedStyle(document.documentElement).getPropertyValue('--color-surface').trim()
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom'
+        }
+      }
+    }
+  });
+
+  charts.returns = new Chart(document.getElementById('returnChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        data: holdings.map((h) => h.avkastPct),
+        backgroundColor: holdings.map((h) => h.avkastPct >= 0 ? '#34d399' : '#f87171'),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          ticks: {
+            callback: (v) => v + '%'
+          }
+        }
+      }
+    }
+  });
+}
+
+function getCurrencyBadgeClass(currency) {
+  if (currency === 'NOK') return 'currency-badge currency-nok';
+  if (currency === 'SEK') return 'currency-badge currency-sek';
+  if (currency === 'USD') return 'currency-badge currency-usd';
+  return 'currency-badge currency-nok';
+}
+
+function getSortedFilteredRows() {
+  const q = state.search.trim().toLowerCase();
+  let rows = [...state.raw];
+
+  if (q) {
+    rows = rows.filter((h) => h.navn.toLowerCase().includes(q));
+  }
+
+  rows.sort((a, b) => {
+    const key = state.sortKey;
+    const dir = state.sortDir === 'asc' ? 1 : -1;
+
+    if (key === 'navn') {
+      return a.navn.localeCompare(b.navn, 'no') * dir;
+    }
+
+    if (key === 'andel') {
+      const aShare = state.totalValue > 0 ? (a.verdiNOK / state.totalValue) : 0;
+      const bShare = state.totalValue > 0 ? (b.verdiNOK / state.totalValue) : 0;
+      return (aShare - bShare) * dir;
+    }
+
+    return ((a[key] || 0) - (b[key] || 0)) * dir;
+  });
+
+  return rows;
+}
+
+function renderTable(holdings) {
+  state.raw = holdings;
+  const tbody = document.getElementById('holdingsBody');
+  const rows = getSortedFilteredRows();
+
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="7">Ingen treff i tabellen.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map((h) => {
+    const share = state.totalValue > 0 ? (h.verdiNOK / state.totalValue) * 100 : 0;
+    const returnClass = h.avkastPct >= 0 ? 'return-badge return-pos' : 'return-badge return-neg';
+
+    return (
+      '<tr>' +
+        '<td>' +
+          '<div class="col-name">' +
+            '<span>' + h.navn + '</span>' +
+            '<span class="' + getCurrencyBadgeClass(h.valuta) + '">' + h.valuta + '</span>' +
+          '</div>' +
+        '</td>' +
+        '<td>' + formatNumber(h.antall, 2) + '</td>' +
+        '<td>' + formatNumber(h.gav, 2) + '</td>' +
+        '<td>' + formatNumber(h.kurs, 2) + '</td>' +
+        '<td>' + formatCurrency(h.verdiNOK) + '</td>' +
+        '<td><span class="' + returnClass + '">' + formatNumber(h.avkastPct, 2) + ' %</span></td>' +
+        '<td class="share-cell">' +
+          '<div class="share-track"><div class="share-fill" style="width:' + Math.max(0, Math.min(100, share)).toFixed(2) + '%"></div></div>' +
+          '<div class="share-label">' + formatNumber(share, 2) + ' %</div>' +
+        '</td>' +
+      '</tr>'
+    );
+  }).join('');
+}
+
+function bindTableControls() {
+  document.querySelectorAll('.finance-table th[data-sort]').forEach((th) => {
+    th.addEventListener('click', () => {
+      const clickedKey = th.getAttribute('data-sort');
+      if (state.sortKey === clickedKey) {
+        state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.sortKey = clickedKey;
+        state.sortDir = 'desc';
+      }
+      renderTable(state.raw);
+    });
+  });
+
+  const searchInput = document.getElementById('tableSearch');
+  searchInput.addEventListener('input', () => {
+    state.search = searchInput.value || '';
+    renderTable(state.raw);
+  });
+}
+
+(function () {
+  const nav = document.getElementById('nav');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    if (currentScroll > 100) {
+      nav.classList.add('nav--scrolled');
+      if (currentScroll > lastScroll && currentScroll > 400) {
+        nav.classList.add('nav--hidden');
+      } else {
+        nav.classList.remove('nav--hidden');
+      }
+    } else {
+      nav.classList.remove('nav--scrolled');
+      nav.classList.remove('nav--hidden');
+    }
+    lastScroll = currentScroll;
+  });
+})();
+
+(function () {
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+  }
+})();
+
+(function () {
+  const cursor = document.getElementById('cursor');
+  if (!cursor || !matchMedia('(hover: hover)').matches) return;
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  document.querySelectorAll('a, button, [role="button"], .chart-card, .stat, .finance-table tbody tr').forEach((el) => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+})();
+
+(function () {
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+
+  function updateIcon() {
+    if (!toggle) return;
+    toggle.innerHTML = theme === 'dark'
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    toggle.setAttribute('aria-label', 'Bytt til ' + (theme === 'dark' ? 'lyst' : 'mørkt') + ' modus');
+  }
+
+  updateIcon();
+  applyThemeToCharts();
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      updateIcon();
+      applyThemeToCharts();
+    });
+  }
+})();
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    if (typeof setLanguage === 'function') {
+      setLanguage(document.documentElement.getAttribute('data-lang') || 'no');
+    }
+
+    bindTableControls();
+    const holdings = await loadHoldings();
+    renderSummary(holdings);
+    renderCharts(holdings);
+    renderTable(holdings);
+    applyThemeToCharts();
+  } catch (error) {
+    const summaryRoot = document.getElementById('summaryCards');
+    const tbody = document.getElementById('holdingsBody');
+    summaryRoot.innerHTML = '<article class="stat"><div class="stat__number">0</div><div class="stat__label">Kunne ikke lese beholdning.csv</div></article>';
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="7">Feil ved lasting av data. Sjekk at beholdning.csv ligger i rotkatalogen.</td></tr>';
+    console.error(error);
+  }
+});
+</script>
+</body>
+</html>
