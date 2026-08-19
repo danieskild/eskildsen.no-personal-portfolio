@@ -6,18 +6,18 @@ const translations = {
     "nav.experience": "Erfaring",
     "nav.skills": "Ferdigheter",
     "nav.education": "Utdanning",
-    "nav.finance": "Finans",
+    "nav.home": "Hjem",
     "nav.booking": "Book tid",
     "nav.contact": "Kontakt",
 
     // Theme toggle
-    "theme.toggle.dark": "Bytt til lyst modus",
+    "theme.toggle.dark": "Bytt til lys modus",
     "theme.toggle.light": "Bytt til mørkt modus",
 
     // Hero
     "hero.badge": "MSc Informasjonsteknologi & Økonomi",
     "hero.subtitle": "Student ved UiB. Åpen for utfordringer. Basert i Bergen.",
-    "hero.cta": "Ta kontakt",
+    "hero.cta": "Book tid",
     "hero.scroll": "Scroll",
 
     // Marquee
@@ -30,7 +30,7 @@ const translations = {
     "about.label": "Om meg",
     "about.title": "Student, leder, problemløser",
     "about.description": "Ambisiøs student med bena godt plantet på jorden.",
-    "about.p1": "Jeg er en <strong>21 år gammel</strong> student ved Universitetet i Bergen, der jeg studerer <strong>Informasjonsteknologi og Økonomi (ITØK)</strong>. Med bakgrunn fra Forsvaret og erfaring som fotballdommer, privatveileder i matematikk, og bakerimedarbeider — trives jeg best når dagene er fulle.",
+    "about.p1": "Jeg er en <strong><span id='age-display'>21</span> år gammel</strong> student ved Universitetet i Bergen, der jeg studerer <strong>Informasjonsteknologi og Økonomi (ITØK)</strong>. Med bakgrunn fra Forsvaret og erfaring som fotballdommer, privatveileder i matematikk, og bakerimedarbeider — trives jeg best når dagene er fulle.",
     "about.p2": "Når jeg ikke er på forelesning eller trener, finner du meg som <strong>kretsdommer</strong> på fotballbaner rundt Bergen, eller involvert i <strong>Enigma</strong> — ITØK-linjeforeningen. Engasjert, sosial, og alltid klar for nye utfordringer.",
     "about.stat1.label": "År gammel",
     "about.stat2.label": "ITØK @ UiB",
@@ -69,10 +69,10 @@ const translations = {
     "exp.4.date": "September 2023 — nå",
     "exp.4.title": "Privatlærer i Matematikk",
     "exp.4.org": "Selvstendig",
-    "exp.4.desc": "Gir privatundervisning i matematikk for elever i ungdomsskole og videregående. Spesialisert på kalkulus, diskret matematikk og sannsynlighet.",
+    "exp.4.desc": "Gir privatundervisning i matematikk for elever i ungdomsskole og videregående. Spesialisert i videregående matte.",
     "exp.4.tag1": "Matematikk",
     "exp.4.tag2": "Undervisning",
-    "exp.4.tag3": "Kalkulus",
+    "exp.4.tag3": "Videregående",
 
     "exp.5.date": "Mars 2026 — nå",
     "exp.5.title": "Fanzone-ansvarlig",
@@ -101,7 +101,7 @@ const translations = {
     "skills.2.p3": "Sannsynlighet",
     "skills.2.p4": "Makroøkonomi",
     "skills.2.p5": "Statistikk",
-    "skills.2.p6": "Finans",
+    "skills.2.p6": "Økonomi",
 
     "skills.3.title": "IT & Sikkerhet",
     "skills.3.p1": "Nettverkssikkerhet",
@@ -175,7 +175,7 @@ const translations = {
     "acad.1.type": "Makroøkonomi",
     "acad.1.title": "Pengepolitikk og rentedynamikk",
     "acad.1.meta": "Norges Bank, inflasjonsstyring, Taylor-regelen",
-    "acad.2.type": "Finans",
+    "acad.2.type": "Markedsanalyse",
     "acad.2.title": "Arbitrasje og markedsanalyse",
     "acad.2.meta": "Verdipapiranalyse, aksjemarkeder, porteføljeoptimering",
     "acad.3.type": "Informatikk",
@@ -229,7 +229,7 @@ const translations = {
     "nav.experience": "Experience",
     "nav.skills": "Skills",
     "nav.education": "Education",
-    "nav.finance": "Finance",
+    "nav.home": "Home",
     "nav.booking": "Book a meeting",
     "nav.contact": "Contact",
 
@@ -240,7 +240,7 @@ const translations = {
     // Hero
     "hero.badge": "MSc Information Technology & Economics",
     "hero.subtitle": "Student at UiB. Open to challenges. Based in Bergen.",
-    "hero.cta": "Get in touch",
+    "hero.cta": "Book a meeting",
     "hero.scroll": "Scroll",
 
     // Marquee
@@ -253,7 +253,7 @@ const translations = {
     "about.label": "About me",
     "about.title": "Student, leader, problem solver",
     "about.description": "Ambitious student with both feet firmly on the ground.",
-    "about.p1": "I'm a <strong>21-year-old</strong> student at the University of Bergen, studying <strong>Information Technology and Economics (ITØK)</strong>. With a background from the military and experience as a football referee, private math tutor, and bakery worker — I thrive when my days are full.",
+    "about.p1": "I'm a <strong><span id='age-display-en'>21</span>-year-old</strong> student at the University of Bergen, studying <strong>Information Technology and Economics (ITØK)</strong>. With a background from the military and experience as a football referee, private math tutor, and bakery worker — I thrive when my days are full.",
     "about.p2": "When I'm not in lectures or at the gym, you'll find me as a <strong>district referee</strong> on football pitches around Bergen, or involved in <strong>Enigma</strong> — the ITØK student association. Engaged, social, and always ready for new challenges.",
     "about.stat1.label": "Years old",
     "about.stat2.label": "ITØK @ UiB",
@@ -292,10 +292,10 @@ const translations = {
     "exp.4.date": "September 2023 — present",
     "exp.4.title": "Private Math Tutor",
     "exp.4.org": "Self-employed",
-    "exp.4.desc": "Providing private math tutoring for students in secondary and high school. Specializing in calculus, discrete mathematics, and probability.",
+    "exp.4.desc": "Providing private math tutoring for students in secondary and high school. Specialized in high school math.",
     "exp.4.tag1": "Mathematics",
     "exp.4.tag2": "Teaching",
-    "exp.4.tag3": "Calculus",
+    "exp.4.tag3": "High school",
 
     "exp.5.date": "March 2026 — present",
     "exp.5.title": "Fanzone Manager",
@@ -324,7 +324,7 @@ const translations = {
     "skills.2.p3": "Probability",
     "skills.2.p4": "Macroeconomics",
     "skills.2.p5": "Statistics",
-    "skills.2.p6": "Finance",
+    "skills.2.p6": "Economics",
 
     "skills.3.title": "IT & Security",
     "skills.3.p1": "Network Security",
@@ -398,7 +398,7 @@ const translations = {
     "acad.1.type": "Macroeconomics",
     "acad.1.title": "Monetary policy and interest rate dynamics",
     "acad.1.meta": "Norges Bank, inflation targeting, Taylor rule",
-    "acad.2.type": "Finance",
+    "acad.2.type": "Market Analysis",
     "acad.2.title": "Arbitrage and market analysis",
     "acad.2.meta": "Securities analysis, stock markets, portfolio optimization",
     "acad.3.type": "Computer Science",
@@ -522,6 +522,8 @@ function setLanguage(lang) {
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     themeToggle.setAttribute('aria-label', isDark ? dict['theme.toggle.dark'] : dict['theme.toggle.light']);
   }
+
+  window.dispatchEvent(new Event('languagechange'));
 }
 
 function toggleLanguage() {

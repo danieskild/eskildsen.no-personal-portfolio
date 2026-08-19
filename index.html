@@ -11,12 +11,25 @@ Personlig nettside for Daniel Eskildsen
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  document.documentElement.setAttribute(
+    'data-theme',
+    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  );
+</script>
 <link rel="icon" type="image/png" href="FancyDETRANSPARENT.png">
 <title>Daniel Eskildsen — IT & Økonomi | Bergen</title>
 <meta name="description" content="Daniel Eskildsen — MSc-student i informasjonsteknologi og økonomi ved UiB. Åpen for utfordringer. Basert i Bergen.">
+<link rel="canonical" href="https://eskildsen.no/">
 <meta property="og:title" content="Daniel Eskildsen — IT & Økonomi">
 <meta property="og:description" content="Personlig nettside for Daniel Eskildsen. Student. Åpen for utfordringer.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://eskildsen.no/">
+<meta property="og:image" content="https://eskildsen.no/daniel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daniel Eskildsen — IT & Økonomi">
+<meta name="twitter:description" content="Personlig nettside for Daniel Eskildsen. Student. Åpen for utfordringer.">
+<meta name="twitter:image" content="https://eskildsen.no/daniel.jpg">
 
 <!-- Fonts -->
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
@@ -44,7 +57,7 @@ Personlig nettside for Daniel Eskildsen
 <link rel="stylesheet" href="./style.css">
 
 <!-- i18n -->
-<script src="./i18n.js"></script>
+<script src="./i18n.js?v=20260331"></script>
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -101,13 +114,12 @@ Personlig nettside for Daniel Eskildsen
     <li><a href="#ferdigheter" data-i18n="nav.skills">Ferdigheter</a></li>
     <li><a href="#utdanning" data-i18n="nav.education">Utdanning</a></li>
     <li><a href="#prosjekter" data-i18n="nav.travel">Prosjekter</a></li>
-    <li><a href="/finance" data-i18n="nav.finance">Finans</a></li>
     <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
   </ul>
 
   <div class="nav__actions">
     <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch to English">EN</button>
-    <button class="theme-toggle" data-theme-toggle aria-label="Bytt til lyst modus">
+    <button class="theme-toggle" data-theme-toggle aria-label="Bytt til lys modus">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
       </svg>
@@ -125,7 +137,6 @@ Personlig nettside for Daniel Eskildsen
   <a href="#ferdigheter" class="mobile-menu__link" data-i18n="nav.skills">Ferdigheter</a>
   <a href="#utdanning" class="mobile-menu__link" data-i18n="nav.education">Utdanning</a>
   <a href="#prosjekter" class="mobile-menu__link" data-i18n="nav.travel">Prosjekter</a>
-  <a href="/finance" class="mobile-menu__link" data-i18n="nav.finance">Finans</a>
   <a href="#kontakt" class="mobile-menu__link" data-i18n="nav.contact">Kontakt</a>
   <button class="mobile-lang-toggle" onclick="toggleLanguage(); document.getElementById('hamburger').classList.remove('active'); document.getElementById('mobileMenu').classList.remove('active');">English</button>
 </div>
@@ -142,9 +153,9 @@ Personlig nettside for Daniel Eskildsen
       Student ved UiB. Åpen for utfordringer. Basert i Bergen.
     </p>
     <div class="hero__cta-group">
-      <a href="#kontakt" class="btn btn--primary">
-        <i data-lucide="send" style="width:16px;height:16px"></i>
-        <span data-i18n="hero.cta">Ta kontakt</span>
+      <a href="https://booking.eskildsen.no" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+        <i data-lucide="calendar-check" style="width:16px;height:16px"></i>
+        <span data-i18n="hero.cta">Book tid</span>
       </a>
       <a href="https://www.linkedin.com/in/danieskild" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
         <i class="fa-brands fa-linkedin"></i>
@@ -208,7 +219,7 @@ Personlig nettside for Daniel Eskildsen
         </div>
 
         <p data-i18n="about.p1">
-          Jeg er en <strong>21 år gammel</strong> masterstudent ved Universitetet i Bergen, der jeg studerer
+          Jeg er en <strong><span id="age-display">21</span> år gammel</strong> student ved Universitetet i Bergen, der jeg studerer
           <strong>Informasjonsteknologi og Økonomi (ITØK)</strong>. Med bakgrunn fra Forsvaret og erfaring som
           fotballdommer, privatveileder i matematikk, og bakerimedarbeider — trives jeg best når dagene er fulle.
         </p>
@@ -220,7 +231,7 @@ Personlig nettside for Daniel Eskildsen
 
         <div class="about__stats">
           <div class="stat">
-            <div class="stat__number" data-count="21">21</div>
+            <div class="stat__number" data-count="21" id="age-stat">21</div>
             <div class="stat__label" data-i18n="about.stat1.label">År gammel</div>
           </div>
           <div class="stat">
@@ -240,7 +251,7 @@ Personlig nettside for Daniel Eskildsen
 
       <div class="about__visual fade-in">
         <div class="about__image-frame">
-          <img src="./daniel.jpg" alt="Daniel Eskildsen" class="about__photo" loading="lazy">
+          <img src="./daniel.jpg" alt="Daniel Eskildsen" class="about__photo" loading="lazy" width="1080" height="1080">
         </div>
         <div class="about__image-glow"></div>
       </div>
@@ -299,12 +310,12 @@ Personlig nettside for Daniel Eskildsen
           <div class="timeline__title" data-i18n="exp.4.title">Privatlærer i Matematikk</div>
           <div class="timeline__org" data-i18n="exp.4.org">Selvstendig</div>
           <div class="timeline__desc" data-i18n="exp.4.desc">
-            Gir privatundervisning i matematikk for elever i ungdomsskole og videregående. Spesialisert på kalkulus, diskret matematikk og sannsynlighet.
+            Gir privatundervisning i matematikk for elever i ungdomsskole og videregående. Spesialisert i videregående matte.
           </div>
           <div class="timeline__tags">
             <span class="tag" data-i18n="exp.4.tag1">Matematikk</span>
             <span class="tag" data-i18n="exp.4.tag2">Undervisning</span>
-            <span class="tag" data-i18n="exp.4.tag3">Kalkulus</span>
+            <span class="tag" data-i18n="exp.4.tag3">Videregående</span>
           </div>
         </div>
       </div>
@@ -382,7 +393,7 @@ Personlig nettside for Daniel Eskildsen
           <span class="skill-pill" data-i18n="skills.2.p3">Sannsynlighet</span>
           <span class="skill-pill" data-i18n="skills.2.p4">Makroøkonomi</span>
           <span class="skill-pill" data-i18n="skills.2.p5">Statistikk</span>
-          <span class="skill-pill" data-i18n="skills.2.p6">Finans</span>
+          <span class="skill-pill" data-i18n="skills.2.p6">Økonomi</span>
         </div>
       </div>
 
@@ -511,44 +522,18 @@ Personlig nettside for Daniel Eskildsen
       <p class="section__description" data-i18n="projects.description">Prosjekter jeg jobber med — fra webutvikling til dataanalyse.</p>
     </div>
 
-    <!-- KOMMER SNART-boks: fjern hele denne <div> når du har prosjekter -->
-    <div class="projects__coming-soon fade-in">
-      <i data-lucide="clock" style="width:32px;height:32px;opacity:0.5;margin-bottom:var(--space-3)"></i>
-      <p class="projects__coming-soon-title" data-i18n="projects.soon.title">Kommer snart</p>
-      <p class="projects__coming-soon-sub" data-i18n="projects.soon.sub">Coming soon</p>
-    </div>
-    <!-- SLUTT PÅ KOMMER SNART-boks -->
-
     <div class="travel__grid">
       <div class="travel-card fade-in">
         <div class="travel-card__image">
-          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop" alt="Prosjekt 1" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1430232324554-8f4aebd06683?w=600&h=400&fit=crop" alt="Eskildsen Predictions" loading="lazy" width="600" height="400">
         </div>
         <div class="travel-card__body">
-          <p class="travel-card__city" data-i18n="projects.1.title">Prosjekt 1</p>
-          <p class="travel-card__country" data-i18n="projects.1.sub">Python · Algoritmer</p>
+          <p class="travel-card__city">Eskildsen Predictions</p>
+          <p class="travel-card__country">En nettside for AI-drevet fotballanalyse med kamp- og turneringsprediksjoner, statistiske vurderinger og datadrevne innsikter på tvers av flere ligaer.</p>
+          <a href="https://eskildsen.no/predictions/" target="_blank" rel="noopener noreferrer" class="btn btn--primary travel-card__action">Se nettsiden</a>
         </div>
       </div>
 
-      <div class="travel-card fade-in">
-        <div class="travel-card__image">
-          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Prosjekt 2" loading="lazy">
-        </div>
-        <div class="travel-card__body">
-          <p class="travel-card__city" data-i18n="projects.2.title">Prosjekt 2</p>
-          <p class="travel-card__country" data-i18n="projects.2.sub">Web · HTML/CSS</p>
-        </div>
-      </div>
-
-      <div class="travel-card fade-in">
-        <div class="travel-card__image">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Prosjekt 3" loading="lazy">
-        </div>
-        <div class="travel-card__body">
-          <p class="travel-card__city" data-i18n="projects.3.title">Prosjekt 3</p>
-          <p class="travel-card__country" data-i18n="projects.3.sub">Dataanalyse · SQL</p>
-        </div>
-      </div>
     </div>
 
   </div>
@@ -571,7 +556,7 @@ Personlig nettside for Daniel Eskildsen
       </div>
 
       <div class="academic-card fade-in">
-        <div class="academic-card__type" data-i18n="acad.2.type">Finans</div>
+        <div class="academic-card__type" data-i18n="acad.2.type">Markedsanalyse</div>
         <div class="academic-card__title" data-i18n="acad.2.title">Arbitrasje og markedsanalyse</div>
         <div class="academic-card__meta" data-i18n="acad.2.meta">Verdipapiranalyse, aksjemarkeder, porteføljeoptimering</div>
       </div>
@@ -664,13 +649,8 @@ Personlig nettside for Daniel Eskildsen
       <div class="contact-column contact-booking-column fade-in">
         <h3 class="booking-title" data-i18n="contact.booking.title">Book en prat</h3>
         <div class="booking-box" data-theme-dependent>
-          <iframe
-            id="calendly-embed"
-            src="https://calendly.com/danio4e?embed_domain=eskildsen.no&embed_type=Inline"
-            title="Booking med Daniel Eskildsen"
-            frameborder="0"
-            loading="lazy"
-          ></iframe>
+          <div class="tidycal-embed" data-path="danieskild"></div>
+          <script src="https://asset-tidycal.b-cdn.net/js/embed.js" async></script>
         </div>
       </div>
     </div>
@@ -757,6 +737,17 @@ import * as THREE from 'three';
 // ========= THREE.JS PARTICLE MESH BACKGROUND =========
 (function initBackground() {
   const canvas = document.getElementById('bg-canvas');
+  const reducedMode =
+    matchMedia('(pointer: coarse)').matches ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 6);
+
+  if (!canvas) return;
+
+  if (reducedMode) {
+    canvas.style.opacity = '0.35';
+  }
+
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -766,7 +757,7 @@ import * as THREE from 'three';
   camera.position.z = 5;
 
   // Particles
-  const particleCount = 800;
+  const particleCount = reducedMode ? 220 : 800;
   const positions = new Float32Array(particleCount * 3);
   const velocities = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount * 3; i += 3) {
@@ -802,6 +793,7 @@ import * as THREE from 'three';
   let linesGeometry = new THREE.BufferGeometry();
   const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
   scene.add(linesMesh);
+  let frameCounter = 0;
 
   let mouseX = 0, mouseY = 0;
   document.addEventListener('mousemove', (e) => {
@@ -825,26 +817,32 @@ import * as THREE from 'three';
     }
     geometry.attributes.position.needsUpdate = true;
 
-    // Update lines (connect nearby particles)
-    const linePositions = [];
-    const maxDist = 1.2;
-    for (let i = 0; i < particleCount; i++) {
-      for (let j = i + 1; j < Math.min(i + 30, particleCount); j++) {
-        const dx = pos[i*3] - pos[j*3];
-        const dy = pos[i*3+1] - pos[j*3+1];
-        const dz = pos[i*3+2] - pos[j*3+2];
-        const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
-        if (dist < maxDist) {
-          linePositions.push(pos[i*3], pos[i*3+1], pos[i*3+2]);
-          linePositions.push(pos[j*3], pos[j*3+1], pos[j*3+2]);
+    // Rebuild line mesh less frequently on lower-power devices.
+    frameCounter += 1;
+    const lineUpdateInterval = reducedMode ? 3 : 2;
+    if (frameCounter % lineUpdateInterval === 0) {
+      const linePositions = [];
+      const maxDist = reducedMode ? 0.9 : 1.2;
+      const neighborWindow = reducedMode ? 10 : 30;
+
+      for (let i = 0; i < particleCount; i++) {
+        for (let j = i + 1; j < Math.min(i + neighborWindow, particleCount); j++) {
+          const dx = pos[i*3] - pos[j*3];
+          const dy = pos[i*3+1] - pos[j*3+1];
+          const dz = pos[i*3+2] - pos[j*3+2];
+          const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+          if (dist < maxDist) {
+            linePositions.push(pos[i*3], pos[i*3+1], pos[i*3+2]);
+            linePositions.push(pos[j*3], pos[j*3+1], pos[j*3+2]);
+          }
         }
       }
-    }
 
-    linesGeometry.dispose();
-    linesGeometry = new THREE.BufferGeometry();
-    linesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-    linesMesh.geometry = linesGeometry;
+      linesGeometry.dispose();
+      linesGeometry = new THREE.BufferGeometry();
+      linesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+      linesMesh.geometry = linesGeometry;
+    }
 
     // Mouse-driven rotation
     particles.rotation.y += (mouseX * 0.3 - particles.rotation.y) * 0.02;
@@ -881,11 +879,26 @@ import * as THREE from 'three';
 lucide.createIcons();
 
 // ========= LOADING SCREEN =========
+function hideLoader() {
+  const loader = document.getElementById('loader');
+  if (loader) loader.classList.add('done');
+}
+
 window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('loader').classList.add('done');
-  }, 800);
+  setTimeout(hideLoader, 800);
 });
+
+window.addEventListener('pageshow', () => {
+  setTimeout(hideLoader, 100);
+});
+
+if (document.readyState !== 'loading') {
+  setTimeout(hideLoader, 1600);
+} else {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 1600));
+}
+
+setTimeout(hideLoader, 5000);
 
 // ========= SPLITTING.JS =========
 if (typeof Splitting !== 'undefined') {
@@ -896,37 +909,26 @@ if (typeof Splitting !== 'undefined') {
 (function(){
   const toggle = document.querySelector('[data-theme-toggle]');
   const root = document.documentElement;
-  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  root.setAttribute('data-theme', theme);
-
-  function updateCalendlyTheme(currentTheme) {
-    const iframe = document.getElementById('calendly-embed');
-    if (!iframe) return;
-
-    const url = new URL(iframe.src);
-    const isDark = currentTheme === 'dark';
-    url.searchParams.set('background_color', isDark ? '050509' : 'ffffff');
-    url.searchParams.set('text_color', isDark ? 'e5e7eb' : '0f172a');
-    url.searchParams.set('primary_color', isDark ? '60a5fa' : '2563eb');
-    iframe.src = url.toString();
-  }
+  let theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 
   function updateIcon() {
     if (!toggle) return;
     toggle.innerHTML = theme === 'dark'
       ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
       : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-    toggle.setAttribute('aria-label', 'Bytt til ' + (theme === 'dark' ? 'lyst' : 'mørkt') + ' modus');
+    const dict = (typeof translations !== 'undefined' && typeof currentLang !== 'undefined') ? translations[currentLang] : null;
+    const label = dict
+      ? (theme === 'dark' ? dict['theme.toggle.dark'] : dict['theme.toggle.light'])
+      : 'Bytt til ' + (theme === 'dark' ? 'lyst' : 'mørkt') + ' modus';
+    toggle.setAttribute('aria-label', label);
   }
   updateIcon();
-  updateCalendlyTheme(theme);
 
   if (toggle) {
     toggle.addEventListener('click', () => {
       theme = theme === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', theme);
       updateIcon();
-      updateCalendlyTheme(theme);
     });
   }
 })();
@@ -1146,6 +1148,98 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       resetButtonState();
     }
   });
+})();
+
+// ========= CALCULATE AGE FROM BIRTHDAY =========
+(function () {
+  const birthDate = new Date(2004, 8, 8); // September 8, 2004 (month is 0-indexed)
+  
+  function calculateAge() {
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age;
+  }
+  
+  function updateAge() {
+    const age = calculateAge();
+    // Update all age display elements (both Norwegian and English versions)
+    document.querySelectorAll('[id^="age-display"]').forEach(el => {
+      if (el.textContent !== String(age)) {
+        el.textContent = age;
+      }
+    });
+    const ageStat = document.getElementById('age-stat');
+    if (ageStat && ageStat.textContent !== String(age)) ageStat.textContent = age;
+  }
+  
+  // Update on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateAge);
+  } else {
+    updateAge();
+  }
+  
+  // Re-run after language toggles replace i18n HTML.
+  window.addEventListener('languagechange', updateAge);
+})();
+
+// ========= MATCH BOOKING HEIGHT TO CONTACT FORM COLUMN =========
+(function () {
+  const mediaQuery = window.matchMedia('(min-width: 768px)');
+  const leftColumn = document.querySelector('.contact-form-column');
+  const bookingBox = document.querySelector('.contact-booking-column .booking-box');
+  const tidycalEmbed = bookingBox ? bookingBox.querySelector('.tidycal-embed') : null;
+
+  if (!leftColumn || !bookingBox || !tidycalEmbed) return;
+
+  function parsePx(value) {
+    const parsed = Number.parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
+  function updateBookingEmbedHeight() {
+    if (!mediaQuery.matches) {
+      tidycalEmbed.style.height = '';
+      tidycalEmbed.style.overflow = '';
+      return;
+    }
+
+    const leftColumnBottom = leftColumn.getBoundingClientRect().bottom;
+    const bookingBoxTop = bookingBox.getBoundingClientRect().top;
+    const styles = window.getComputedStyle(bookingBox);
+
+    const verticalChrome =
+      parsePx(styles.paddingTop) +
+      parsePx(styles.paddingBottom) +
+      parsePx(styles.borderTopWidth) +
+      parsePx(styles.borderBottomWidth);
+
+    const targetHeight = Math.floor(leftColumnBottom - bookingBoxTop - verticalChrome);
+    tidycalEmbed.style.height = `${Math.max(260, targetHeight)}px`;
+    tidycalEmbed.style.overflow = 'auto';
+  }
+
+  window.addEventListener('resize', updateBookingEmbedHeight);
+  if (typeof mediaQuery.addEventListener === 'function') {
+    mediaQuery.addEventListener('change', updateBookingEmbedHeight);
+  } else if (typeof mediaQuery.addListener === 'function') {
+    mediaQuery.addListener(updateBookingEmbedHeight);
+  }
+  window.addEventListener('load', updateBookingEmbedHeight);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(updateBookingEmbedHeight);
+    observer.observe(leftColumn);
+  }
+
+  requestAnimationFrame(updateBookingEmbedHeight);
+  setTimeout(updateBookingEmbedHeight, 500);
 })();
 
 // ========= FALLBACK SCROLL ANIMATIONS (for browsers without animation-timeline) =========
