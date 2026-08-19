@@ -17,7 +17,7 @@ let activeTab = 'dashboard';
 let selectedLeague = 'Premier League';
 let standingsLeague = 'Premier League';
 let pressureLeague = 'Premier League';
-let standingsSort = { key: 'position', dir: 'asc' };
+let standingsSort = { key: 'pos', dir: 'asc' };
 let chartInstances = {};
 let deepDiveMatchId = null;
 
@@ -112,21 +112,32 @@ function normalizeData(raw) {
   const leagueTables = {};
 
   for (const [leagueName, table] of Object.entries(raw.league_tables || {})) {
-    leagueTables[leagueName] = (table || []).map(t => ({
-      pos: t.position ?? 0,
-      team: t.team || '',
-      p: t.played ?? 0,
-      w: t.won ?? 0,
-      d: t.drawn ?? 0,
-      l: t.lost ?? 0,
-      gf: t.gf ?? 0,
-      ga: t.ga ?? 0,
-      gd: t.gd ?? 0,
-      pts: t.points ?? 0,
-      xG: t.xg ?? 0,
-      xGA: t.xga ?? 0,
-      form: t.form || []
-    }));
+    // The generator's own `position` field can be unreliable (e.g. every
+    // team tagged "1" before a ball is kicked), so rank standings ourselves
+    // using standard tiebreakers instead of trusting it directly.
+    const ranked = (table || [])
+      .map(t => ({
+        team: t.team || '',
+        p: t.played ?? 0,
+        w: t.won ?? 0,
+        d: t.drawn ?? 0,
+        l: t.lost ?? 0,
+        gf: t.gf ?? 0,
+        ga: t.ga ?? 0,
+        gd: t.gd ?? 0,
+        pts: t.points ?? 0,
+        xG: t.xg ?? 0,
+        xGA: t.xga ?? 0,
+        form: t.form || []
+      }))
+      .sort((a, b) =>
+        b.pts - a.pts ||
+        b.gd - a.gd ||
+        b.gf - a.gf ||
+        a.team.localeCompare(b.team)
+      );
+
+    leagueTables[leagueName] = ranked.map((t, i) => ({ pos: i + 1, ...t }));
   }
 
   for (const [leagueName, leagueObj] of Object.entries(raw.leagues || {})) {
@@ -763,6 +774,34 @@ function renderDeepDive(matchId) {
        </div>`
     : '';
 
+  const hasMarginData = match.marginAnalysis.avgWinMarginHome !== 0
+    || match.marginAnalysis.avgDefeatMarginAway !== 0
+    || match.marginAnalysis.handicapCoverageHome !== 0
+    || match.marginAnalysis.handicapCoverageAway !== 0;
+
+  const marginAnalysisHtml = hasMarginData ? `
+      <!-- Margin Analysis -->
+      <div class="analysis-card">
+        <h3>Margin Analysis</h3>
+        <div class="stat-row">
+          <span class="stat-label">Avg Win Margin (Home)</span>
+          <span class="mono" style="font-weight:600; color: var(--color-blue);">${match.marginAnalysis.avgWinMarginHome.toFixed(2)}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Avg Defeat Margin (Away)</span>
+          <span class="mono" style="font-weight:600; color: var(--color-red);">${match.marginAnalysis.avgDefeatMarginAway.toFixed(2)}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Handicap Coverage (Home)</span>
+          <span class="mono" style="font-weight:600;">${match.marginAnalysis.handicapCoverageHome.toFixed(1)}%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Handicap Coverage (Away)</span>
+          <span class="mono" style="font-weight:600;">${match.marginAnalysis.handicapCoverageAway.toFixed(1)}%</span>
+        </div>
+      </div>
+  ` : '';
+
   container.innerHTML = `
     <button class="back-to-list" id="back-to-dashboard">&larr; Back to Dashboard</button>
     
@@ -831,26 +870,7 @@ function renderDeepDive(matchId) {
         </div>
       </div>
 
-      <!-- Margin Analysis -->
-      <div class="analysis-card">
-        <h3>Margin Analysis</h3>
-        <div class="stat-row">
-          <span class="stat-label">Avg Win Margin (Home)</span>
-          <span class="mono" style="font-weight:600; color: var(--color-blue);">${match.marginAnalysis.avgWinMarginHome.toFixed(2)}</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Avg Defeat Margin (Away)</span>
-          <span class="mono" style="font-weight:600; color: var(--color-red);">${match.marginAnalysis.avgDefeatMarginAway.toFixed(2)}</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Handicap Coverage (Home)</span>
-          <span class="mono" style="font-weight:600;">${match.marginAnalysis.handicapCoverageHome.toFixed(1)}%</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-label">Handicap Coverage (Away)</span>
-          <span class="mono" style="font-weight:600;">${match.marginAnalysis.handicapCoverageAway.toFixed(1)}%</span>
-        </div>
-      </div>
+      ${marginAnalysisHtml}
 
       <!-- Discipline & Fatigue -->
       <div class="analysis-card">
