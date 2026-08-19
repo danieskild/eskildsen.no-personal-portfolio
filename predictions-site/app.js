@@ -1433,6 +1433,11 @@ function renderTournamentContent() {
     </div>
   `;
   
+  if (tourn.matches.length === 0) {
+    matchesEl.innerHTML = '<div class="no-results">No fixtures currently scheduled for this tournament.</div>';
+    return;
+  }
+
   matchesEl.innerHTML = tourn.matches.map(m => `
     <div class="tournament-match-card" data-match-id="${m.id}">
       <div class="team-home">
