@@ -23,8 +23,8 @@ MAKS_SLETTINGER = 10
 
 # Alt annet i repoet publiseres. Filer og mapper som starter med punktum publiseres aldri.
 IKKE_NETTSIDE = re.compile(
-    r"(^|/)\.|^(scripts|docs|backups)/|\.(md|py|csv)$|^(finance\.html|market-data\.php|sendmail\.php)$"
-    r"|^(predictions|onewebmedia|onewebstatic)/",
+    r"(^|/)\.|^(scripts|docs|backups)/|\.(md|py|csv)$|^sendmail\.php$"
+    r"|^(onewebmedia|onewebstatic)/",
     re.IGNORECASE,
 )
 
