@@ -106,8 +106,8 @@ const translations = {
     "skills.3.p1": "Nettverkssikkerhet",
     "skills.3.p2": "Datastrukturer",
     "skills.3.p3": "VPN",
-    "skills.3.p4": "Cloud (GDrive, OneDrive)",
-    "skills.3.p5": "macOS/iOS",
+    "skills.3.p4": "Webutvikling",
+    "skills.3.p5": "KI-verktøy",
 
     "skills.4.title": "Fotball og sport",
     "skills.4.p1": "Kretsdommer NFF",
@@ -319,8 +319,8 @@ const translations = {
     "skills.3.p1": "Network Security",
     "skills.3.p2": "Data Structures",
     "skills.3.p3": "VPN",
-    "skills.3.p4": "Cloud (GDrive, OneDrive)",
-    "skills.3.p5": "macOS/iOS",
+    "skills.3.p4": "Web Development",
+    "skills.3.p5": "AI Tools",
 
     "skills.4.title": "Football and Sports",
     "skills.4.p1": "District Referee NFF",
