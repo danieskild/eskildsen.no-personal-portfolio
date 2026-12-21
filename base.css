@@ -22,6 +22,7 @@ body {
 }
 
 img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
 ul[role="list"], ol[role="list"] { list-style: none; }
 input, button, textarea, select { font: inherit; color: inherit; }
 
