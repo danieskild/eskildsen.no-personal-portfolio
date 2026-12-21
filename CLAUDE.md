@@ -35,7 +35,7 @@ Branchen `live` er en kopi av nettsiden slik den er nå, og historikken er alle 
 
 - **Repoet er offentlig.** Aldri commit passord eller finansfiler. SFTP-passordet ligger bare i GitHub Secrets.
 - **Tekst på forsiden endres tre steder:** i `index.html` og under både `no` og `en` i `i18n.js`. Elementene kobles med `data-i18n`.
-- **Når `i18n.js` endres,** øk `?v=` på script-taggen i `index.html`, ellers kan besøkende få gammel fil.
+- **Når `i18n.js`, `style.css` eller `base.css` endres,** øk `?v=` på taggen i `index.html`, ellers kan besøkende få gammel fil.
 - **Bruk CSS-variablene** i `style.css`. Sjekk både mørkt og lyst tema, og mobilbredde.
 - **Kjør `python3 -m unittest discover -s scripts`** når du endrer synken.
 - **Feltene i kontaktskjemaet** valideres både i `index.html` og `send-mail.php`. Hold dem like.
