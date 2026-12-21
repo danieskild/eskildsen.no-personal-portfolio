@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/forhandsvis.py)",
+      "Bash(python3 -m unittest discover -s scripts)"
+    ],
+    "deny": [
+      "Bash(git push origin main:*)",
+      "Bash(git push origin live:*)",
+      "Bash(git push --force:*)"
+    ]
+  }
+}

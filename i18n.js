@@ -149,19 +149,6 @@ const translations = {
     "edu.video.title": "Om ITØK-studiet ved UiB",
     "edu.cta": "Les mer om ITØK",
 
-    // Projects
-    "nav.travel": "Prosjekter",
-    "projects.label": "Prosjekter",
-    "projects.title": "Hva jeg bygger",
-    "projects.description": "Prosjekter jeg jobber med — fra webutvikling til dataanalyse.",
-    "projects.soon.title": "Kommer snart",
-    "projects.soon.sub": "Coming soon",
-    "projects.1.title": "Prosjekt 1",
-    "projects.1.sub": "Python · Algoritmer",
-    "projects.2.title": "Prosjekt 2",
-    "projects.2.sub": "Web · HTML/CSS",
-    "projects.3.title": "Prosjekt 3",
-    "projects.3.sub": "Dataanalyse · SQL",
 
     // Booking
     "booking.label": "Book tid",
@@ -372,19 +359,6 @@ const translations = {
     "edu.video.title": "About the ITØK program at UiB",
     "edu.cta": "Read more about ITØK",
 
-    // Projects
-    "nav.travel": "Projects",
-    "projects.label": "Projects",
-    "projects.title": "What I build",
-    "projects.description": "Projects I work on — from web development to data analysis.",
-    "projects.soon.title": "Coming soon",
-    "projects.soon.sub": "Kommer snart",
-    "projects.1.title": "Project 1",
-    "projects.1.sub": "Python · Algorithms",
-    "projects.2.title": "Project 2",
-    "projects.2.sub": "Web · HTML/CSS",
-    "projects.3.title": "Project 3",
-    "projects.3.sub": "Data Analysis · SQL",
 
     // Booking
     "booking.label": "Book a meeting",

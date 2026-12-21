@@ -1,3 +1,17 @@
 node_modules
 .next
 .DS_Store
+
+# Hemmeligheter og lokale filer
+.env*
+__pycache__/
+
+# Private finansfiler. Repoet er offentlig.
+finance.html
+market-data.php
+beholdning*
+.market-data-cache.json
+
+# Personlige Claude Code-innstillinger
+.claude/settings.local.json
+CLAUDE.local.md
