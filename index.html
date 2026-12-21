@@ -1,105 +1,128 @@
 <!DOCTYPE html>
 <html lang="no" data-lang="no" data-theme="dark">
 <head>
-<!--
-Personlig nettside for Daniel Eskildsen
--->
-
-<!-- SEO Meta Tags -->
-<meta name="generator" content="Daniel Eskildsen">
-<meta name="author" content="Daniel Eskildsen">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>
-  document.documentElement.setAttribute(
-    'data-theme',
-    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  );
-</script>
-<link rel="icon" type="image/png" href="FancyDETRANSPARENT.png">
-<title>Daniel Eskildsen — IT & Økonomi | Bergen</title>
-<meta name="description" content="Daniel Eskildsen — MSc-student i informasjonsteknologi og økonomi ved UiB. Åpen for utfordringer. Basert i Bergen.">
+<title>Daniel Eskildsen – ITØK-student og privatlærer i matematikk i Bergen</title>
+<meta name="description" content="Daniel Eskildsen studerer informasjonsteknologi og økonomi ved UiB og er privatlærer i matematikk i Bergen. Privattimer i matte for ungdomsskole og videregående.">
+<meta name="author" content="Daniel Eskildsen">
 <link rel="canonical" href="https://eskildsen.no/">
-<meta property="og:title" content="Daniel Eskildsen — IT & Økonomi">
-<meta property="og:description" content="Personlig nettside for Daniel Eskildsen. Student. Åpen for utfordringer.">
+<link rel="icon" type="image/png" href="FancyDETRANSPARENT.png">
+<link rel="apple-touch-icon" href="FancyDETRANSPARENT.png">
+
+<script>
+  (function () {
+    let theme;
+    try { theme = localStorage.getItem('theme'); } catch {}
+    document.documentElement.setAttribute('data-theme',
+      theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  })();
+</script>
+
+<!-- Deling i sosiale medier -->
+<meta property="og:title" content="Daniel Eskildsen – ITØK-student og privatlærer i matematikk i Bergen">
+<meta property="og:description" content="Daniel Eskildsen studerer informasjonsteknologi og økonomi ved UiB og er privatlærer i matematikk i Bergen. Privattimer i matte for ungdomsskole og videregående.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eskildsen.no/">
+<meta property="og:site_name" content="Daniel Eskildsen">
+<meta property="og:locale" content="nb_NO">
 <meta property="og:image" content="https://eskildsen.no/daniel.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daniel Eskildsen — IT & Økonomi">
-<meta name="twitter:description" content="Personlig nettside for Daniel Eskildsen. Student. Åpen for utfordringer.">
-<meta name="twitter:image" content="https://eskildsen.no/daniel.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Portrett av Daniel Eskildsen">
+<meta name="twitter:card" content="summary">
 
-<!-- Fonts -->
+<!-- Fonter og stil -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./base.css?v=20261222b">
+<link rel="stylesheet" href="./style.css?v=20261222b">
+<script src="./i18n.js?v=20261222b"></script>
 
-<!-- Icons (Lucide) -->
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<!-- Three.js -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js"
-  }
-}
-</script>
-
-<!-- Splitting.js for text animation -->
-<link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
-<script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
-
-<!-- Stylesheets -->
-<link rel="stylesheet" href="./base.css">
-<link rel="stylesheet" href="./style.css?v=20261222">
-
-<!-- i18n -->
-<script src="./i18n.js?v=20261222"></script>
-
-<!-- JSON-LD Structured Data -->
+<!-- Strukturerte data for søkemotorer -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Daniel Eskildsen",
-  "url": "https://eskildsen.no",
-  "jobTitle": "MSc Student, Information Technology and Economics",
-  "worksFor": {
-    "@type": "EducationalOrganization",
-    "name": "Universitetet i Bergen"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Bergen",
-    "addressRegion": "Vestland",
-    "addressCountry": "NO"
-  },
-  "sameAs": [
-    "https://www.linkedin.com/in/danieskild",
-    "https://github.com/danieskild"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://eskildsen.no/#nettside",
+      "url": "https://eskildsen.no/",
+      "name": "Daniel Eskildsen",
+      "inLanguage": ["nb", "en"],
+      "publisher": { "@id": "https://eskildsen.no/#daniel" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://eskildsen.no/#daniel",
+      "name": "Daniel Eskildsen",
+      "url": "https://eskildsen.no/",
+      "image": "https://eskildsen.no/daniel.jpg",
+      "email": "mailto:daniel@eskildsen.no",
+      "jobTitle": "Privatlærer i matematikk og student i informasjonsteknologi og økonomi",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "Universitetet i Bergen" },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bergen",
+        "addressRegion": "Vestland",
+        "addressCountry": "NO"
+      },
+      "knowsAbout": ["Matematikk", "Informasjonsteknologi", "Økonomi", "Python"],
+      "sameAs": [
+        "https://www.linkedin.com/in/danieskild",
+        "https://github.com/danieskild",
+        "https://classes.eskildsen.no/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://eskildsen.no/#privattimer",
+      "name": "Matte med Daniel",
+      "serviceType": "Privatundervisning i matematikk",
+      "description": "Privattimer i matte én til én, fra 8. trinn på ungdomsskolen til R2 på videregående.",
+      "url": "https://classes.eskildsen.no/",
+      "provider": { "@id": "https://eskildsen.no/#daniel" },
+      "areaServed": { "@type": "City", "name": "Bergen" }
+    }
   ]
 }
 </script>
 </head>
 <body>
 
-<!-- Loading Screen -->
-<div class="loader" id="loader">
-  <div class="loader__text">DE</div>
-</div>
+<!-- Ikoner fra Lucide (ISC) og Font Awesome Free (CC BY 4.0) -->
+<svg hidden aria-hidden="true">
+  <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol>
+  <symbol id="i-code-xml" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol>
+  <symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 448 512"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 512 512"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol>
+</svg>
+
+<a href="#innhold" class="skip-link" data-i18n="nav.skip">Hopp til innholdet</a>
 
 <!-- Custom Cursor -->
-<div class="custom-cursor" id="cursor"></div>
+<div class="custom-cursor" id="cursor" aria-hidden="true"></div>
 
-<!-- Three.js Background -->
-<canvas id="bg-canvas"></canvas>
+<!-- Partikkelbakgrunn -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <!-- Navigation -->
+<header>
 <nav class="nav" id="nav">
-  <a href="#" class="nav__logo" aria-label="Daniel Eskildsen">
-    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-label="DE logo">
+  <a href="#hero" class="nav__logo" aria-label="eskildsen">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
       <rect width="36" height="36" rx="8" fill="currentColor" opacity="0.1"/>
       <path d="M8 8h8c5.5 0 10 4.5 10 10s-4.5 10-10 10H8V8z" stroke="currentColor" stroke-width="2" fill="none"/>
       <path d="M22 8h6M22 18h6M22 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -117,13 +140,13 @@ Personlig nettside for Daniel Eskildsen
   </ul>
 
   <div class="nav__actions">
-    <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch to English">EN</button>
+    <button class="lang-toggle" onclick="toggleLanguage()" aria-label="EN – Switch to English">EN</button>
     <button class="theme-toggle" data-theme-toggle aria-label="Bytt til lys modus">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
       </svg>
     </button>
-    <button class="nav__hamburger" id="hamburger" data-i18n-aria="hamburger.label" aria-label="Meny">
+    <button class="nav__hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="hamburger.label" aria-label="Meny">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -137,39 +160,40 @@ Personlig nettside for Daniel Eskildsen
   <a href="#utdanning" class="mobile-menu__link" data-i18n="nav.education">Utdanning</a>
   <a href="#prosjekter" class="mobile-menu__link" data-i18n="nav.projects">Prosjekter</a>
   <a href="#kontakt" class="mobile-menu__link" data-i18n="nav.contact">Kontakt</a>
-  <button class="mobile-lang-toggle" onclick="toggleLanguage(); document.getElementById('hamburger').classList.remove('active'); document.getElementById('mobileMenu').classList.remove('active');">English</button>
+  <button class="mobile-lang-toggle" onclick="toggleLanguage()">English</button>
 </div>
 
+</header>
+
+<main id="innhold" tabindex="-1">
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
   <div class="hero__content">
     <div class="hero__badge">
-      <i data-lucide="zap" style="width:14px;height:14px"></i>
-      <span data-i18n="hero.badge">MSc Informasjonsteknologi & Økonomi</span>
+      <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-zap"/></svg>
+      <span data-i18n="hero.badge">MSc informasjonsteknologi og økonomi</span>
     </div>
     <h1 class="hero__name">Daniel Eskildsen</h1>
-    <p class="hero__subtitle" data-i18n="hero.subtitle">
-      Student ved UiB. Åpen for utfordringer. Basert i Bergen.
-    </p>
+    <p class="hero__subtitle" data-i18n="hero.subtitle">Student ved UiB. Åpen for utfordringer. Basert i Bergen.</p>
     <div class="hero__cta-group">
       <a href="https://booking.eskildsen.no" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-        <i data-lucide="calendar-check" style="width:16px;height:16px"></i>
+        <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-calendar-check"/></svg>
         <span data-i18n="hero.cta">Book tid</span>
       </a>
       <a href="https://www.linkedin.com/in/danieskild" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
-        <i class="fa-brands fa-linkedin"></i>
+        <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-linkedin"/></svg>
         LinkedIn
       </a>
     </div>
   </div>
-  <div class="hero__scroll-indicator">
+  <div class="hero__scroll-indicator" aria-hidden="true">
     <span data-i18n="hero.scroll">Scroll</span>
     <div class="scroll-line"></div>
   </div>
 </section>
 
 <!-- ============ MARQUEE ============ -->
-<div class="marquee-section">
+<div class="marquee-section" aria-hidden="true">
   <div class="marquee-track">
     <span>ITØK</span>
     <span>•</span>
@@ -217,20 +241,12 @@ Personlig nettside for Daniel Eskildsen
           <p class="section__description" data-i18n="about.description">Ambisiøs student med bena godt plantet på jorden.</p>
         </div>
 
-        <p data-i18n="about.p1">
-          Jeg er en <strong><span id="age-display">21</span> år gammel</strong> student ved Universitetet i Bergen, der jeg studerer
-          <strong>Informasjonsteknologi og Økonomi (ITØK)</strong>. Med bakgrunn fra Forsvaret og erfaring som
-          fotballdommer, privatveileder i matematikk, og bakerimedarbeider — trives jeg best når dagene er fulle.
-        </p>
-        <p data-i18n="about.p2">
-          Når jeg ikke er på forelesning eller trener, finner du meg som <strong>kretsdommer</strong> på fotballbaner
-          rundt Bergen, eller involvert i <strong>Enigma</strong> — ITØK-linjeforeningen. Engasjert, sosial, og alltid
-          klar for nye utfordringer.
-        </p>
+        <p data-i18n="about.p1">Jeg er en <strong><span id="age-display">22</span> år gammel</strong> student ved Universitetet i Bergen, der jeg studerer <strong>informasjonsteknologi og økonomi (ITØK)</strong>. Med bakgrunn fra Forsvaret og erfaring som fotballdommer, privatlærer i matematikk og bakerimedarbeider trives jeg best når dagene er fulle.</p>
+        <p data-i18n="about.p2">Når jeg ikke er på forelesning eller trener, finner du meg på <strong>Brann Stadion</strong> som Fanzone-ansvarlig, eller i <strong>Enigma</strong>, linjeforeningen for ITØK. Engasjert, sosial og alltid klar for nye utfordringer.</p>
 
         <div class="about__stats">
           <div class="stat">
-            <div class="stat__number" data-count="21" id="age-stat">21</div>
+            <div class="stat__number" id="age-stat">22</div>
             <div class="stat__label" data-i18n="about.stat1.label">År gammel</div>
           </div>
           <div class="stat">
@@ -250,7 +266,7 @@ Personlig nettside for Daniel Eskildsen
 
       <div class="about__visual fade-in">
         <div class="about__image-frame">
-          <img src="./daniel.jpg" alt="Daniel Eskildsen" class="about__photo" loading="lazy" width="1080" height="1080">
+          <img src="./daniel.webp" alt="Portrett av Daniel Eskildsen" class="about__photo" loading="lazy" width="1080" height="1080">
         </div>
         <div class="about__image-glow"></div>
       </div>
@@ -271,16 +287,14 @@ Personlig nettside for Daniel Eskildsen
       <div class="timeline__item fade-in">
         <div class="timeline__dot"></div>
         <div class="timeline__card">
-          <div class="timeline__date" data-i18n="exp.2.date">2024</div>
-          <div class="timeline__title" data-i18n="exp.2.title">Førstegangstjeneste</div>
-          <div class="timeline__org" data-i18n="exp.2.org">Forsvaret</div>
-          <div class="timeline__desc" data-i18n="exp.2.desc">
-            Fullført militærtjeneste med våpensertifisering og flåtevedlikehold. Utviklet disiplin, teamarbeid, og evne til å fungere under krevende forhold.
-          </div>
+          <div class="timeline__date" data-i18n="exp.5.date">Mars 2026 – nå</div>
+          <h3 class="timeline__title" data-i18n="exp.5.title">Fanzone-ansvarlig</h3>
+          <div class="timeline__org" data-i18n="exp.5.org">Sportsklubben Brann</div>
+          <div class="timeline__desc" data-i18n="exp.5.desc">Organiserer stemning og aktiviteter for supportere på Brann Stadion på kampdager. Bidrar til en engasjerende og inkluderende kampdagsopplevelse.</div>
           <div class="timeline__tags">
-            <span class="tag" data-i18n="exp.2.tag1">Militært</span>
-            <span class="tag" data-i18n="exp.2.tag2">Disiplin</span>
-            <span class="tag" data-i18n="exp.2.tag3">Teamarbeid</span>
+            <span class="tag" data-i18n="exp.5.tag1">SK Brann</span>
+            <span class="tag" data-i18n="exp.5.tag2">Arrangement</span>
+            <span class="tag" data-i18n="exp.5.tag3">Supportere</span>
           </div>
         </div>
       </div>
@@ -288,46 +302,10 @@ Personlig nettside for Daniel Eskildsen
       <div class="timeline__item fade-in">
         <div class="timeline__dot"></div>
         <div class="timeline__card">
-          <div class="timeline__date" data-i18n="exp.3.date">Juni 2022 — nå</div>
-          <div class="timeline__title" data-i18n="exp.3.title">Bakerimedarbeider</div>
-          <div class="timeline__org" data-i18n="exp.3.org">Baker Brun Vestkanten</div>
-          <div class="timeline__desc" data-i18n="exp.3.desc">
-            Jobber med kundeservice, salg og daglig drift i et av Bergens mest kjente bakerier, og har erfaring med effektivitet, nøyaktighet og kundebehandling i høyt tempo.
-          </div>
-          <div class="timeline__tags">
-            <span class="tag" data-i18n="exp.3.tag1">Kundeservice</span>
-            <span class="tag" data-i18n="exp.3.tag2">Salg</span>
-            <span class="tag" data-i18n="exp.3.tag3">Bergen</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline__item fade-in">
-        <div class="timeline__dot"></div>
-        <div class="timeline__card">
-          <div class="timeline__date" data-i18n="exp.4.date">September 2023 — nå</div>
-          <div class="timeline__title" data-i18n="exp.4.title">Privatlærer i Matematikk</div>
-          <div class="timeline__org" data-i18n="exp.4.org">Selvstendig</div>
-          <div class="timeline__desc" data-i18n="exp.4.desc">
-            Gir privatundervisning i matematikk for elever i ungdomsskole og videregående. Spesialisert i videregående matte.
-          </div>
-          <div class="timeline__tags">
-            <span class="tag" data-i18n="exp.4.tag1">Matematikk</span>
-            <span class="tag" data-i18n="exp.4.tag2">Undervisning</span>
-            <span class="tag" data-i18n="exp.4.tag3">Videregående</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline__item fade-in">
-        <div class="timeline__dot"></div>
-        <div class="timeline__card">
-          <div class="timeline__date" data-i18n="exp.1.date">Mars 2025 — nå</div>
-          <div class="timeline__title" data-i18n="exp.1.title">Kretsdommer</div>
+          <div class="timeline__date" data-i18n="exp.1.date">Mars 2025 – desember 2026</div>
+          <h3 class="timeline__title" data-i18n="exp.1.title">Kretsdommer</h3>
           <div class="timeline__org" data-i18n="exp.1.org">NFF Hordaland</div>
-          <div class="timeline__desc" data-i18n="exp.1.desc">
-            Dømmer ungdoms- og lokalkamper i Bergen og omegn. Ansvar for regeloverholdelse, konflikthåndtering og rask beslutningstaking under press.
-          </div>
+          <div class="timeline__desc" data-i18n="exp.1.desc">Dømte ungdoms- og lokalkamper i Bergen og omegn. Hadde ansvar for regeloverholdelse, konflikthåndtering og raske beslutninger under press.</div>
           <div class="timeline__tags">
             <span class="tag" data-i18n="exp.1.tag1">Fotball</span>
             <span class="tag" data-i18n="exp.1.tag2">NFF</span>
@@ -339,16 +317,44 @@ Personlig nettside for Daniel Eskildsen
       <div class="timeline__item fade-in">
         <div class="timeline__dot"></div>
         <div class="timeline__card">
-          <div class="timeline__date" data-i18n="exp.5.date">Mars 2026 — nå</div>
-          <div class="timeline__title" data-i18n="exp.5.title">Fanzone-ansvarlig</div>
-          <div class="timeline__org" data-i18n="exp.5.org">Sportsklubben Brann</div>
-          <div class="timeline__desc" data-i18n="exp.5.desc">
-            Organiserer stemning og aktiviteter for supportere på Brann Stadion kampdager. Bidrar til å skape en engasjerende og inkluderende matchday-opplevelse.
-          </div>
+          <div class="timeline__date" data-i18n="exp.2.date">2024</div>
+          <h3 class="timeline__title" data-i18n="exp.2.title">Førstegangstjeneste</h3>
+          <div class="timeline__org" data-i18n="exp.2.org">Forsvaret</div>
+          <div class="timeline__desc" data-i18n="exp.2.desc">Fullført militærtjeneste med våpensertifisering og flåtevedlikehold. Utviklet disiplin, teamarbeid og evne til å fungere under krevende forhold.</div>
           <div class="timeline__tags">
-            <span class="tag" data-i18n="exp.5.tag1">SK Brann</span>
-            <span class="tag" data-i18n="exp.5.tag2">Events</span>
-            <span class="tag" data-i18n="exp.5.tag3">Supporter</span>
+            <span class="tag" data-i18n="exp.2.tag1">Militært</span>
+            <span class="tag" data-i18n="exp.2.tag2">Disiplin</span>
+            <span class="tag" data-i18n="exp.2.tag3">Teamarbeid</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item fade-in">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date" data-i18n="exp.4.date">September 2023 – nå</div>
+          <h3 class="timeline__title" data-i18n="exp.4.title">Privatlærer i matematikk</h3>
+          <div class="timeline__org" data-i18n="exp.4.org">Selvstendig</div>
+          <div class="timeline__desc" data-i18n="exp.4.desc">Gir privattimer i matte til elever på ungdomsskolen og videregående, med særlig vekt på matematikk på videregående nivå.</div>
+          <div class="timeline__tags">
+            <span class="tag" data-i18n="exp.4.tag1">Matematikk</span>
+            <span class="tag" data-i18n="exp.4.tag2">Undervisning</span>
+            <span class="tag" data-i18n="exp.4.tag3">Videregående</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item fade-in">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date" data-i18n="exp.3.date">Juni 2022 – nå</div>
+          <h3 class="timeline__title" data-i18n="exp.3.title">Bakerimedarbeider</h3>
+          <div class="timeline__org" data-i18n="exp.3.org">Baker Brun Vestkanten</div>
+          <div class="timeline__desc" data-i18n="exp.3.desc">Jobber med kundeservice, salg og daglig drift i et av Bergens mest kjente bakerier. Erfaring med effektivitet, nøyaktighet og kundebehandling i høyt tempo.</div>
+          <div class="timeline__tags">
+            <span class="tag" data-i18n="exp.3.tag1">Kundeservice</span>
+            <span class="tag" data-i18n="exp.3.tag2">Salg</span>
+            <span class="tag" data-i18n="exp.3.tag3">Bergen</span>
           </div>
         </div>
       </div>
@@ -361,14 +367,14 @@ Personlig nettside for Daniel Eskildsen
   <div class="section__inner">
     <div class="section__header fade-in">
       <span class="section__label" data-i18n="skills.label">Ferdigheter</span>
-      <h2 class="section__title" data-i18n="skills.title">Teknisk & personlig</h2>
+      <h2 class="section__title" data-i18n="skills.title">Teknisk og personlig</h2>
       <p class="section__description" data-i18n="skills.description">Fra Python-programmering til kommunikasjon på fotballbanen.</p>
     </div>
 
     <div class="skills__grid">
       <div class="skill-card fade-in">
         <div class="skill-card__icon">
-          <i data-lucide="code-2" style="width:24px;height:24px"></i>
+          <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-code-xml"/></svg>
         </div>
         <h3 class="skill-card__title" data-i18n="skills.1.title">Programmering</h3>
         <div class="skill-card__items">
@@ -383,7 +389,7 @@ Personlig nettside for Daniel Eskildsen
 
       <div class="skill-card fade-in">
         <div class="skill-card__icon">
-          <i data-lucide="brain" style="width:24px;height:24px"></i>
+          <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-brain"/></svg>
         </div>
         <h3 class="skill-card__title" data-i18n="skills.2.title">Akademisk</h3>
         <div class="skill-card__items">
@@ -398,9 +404,9 @@ Personlig nettside for Daniel Eskildsen
 
       <div class="skill-card fade-in">
         <div class="skill-card__icon">
-          <i data-lucide="shield" style="width:24px;height:24px"></i>
+          <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-shield"/></svg>
         </div>
-        <h3 class="skill-card__title" data-i18n="skills.3.title">IT & Sikkerhet</h3>
+        <h3 class="skill-card__title" data-i18n="skills.3.title">IT og sikkerhet</h3>
         <div class="skill-card__items">
           <span class="skill-pill" data-i18n="skills.3.p1">Nettverkssikkerhet</span>
           <span class="skill-pill" data-i18n="skills.3.p2">Datastrukturer</span>
@@ -412,9 +418,9 @@ Personlig nettside for Daniel Eskildsen
 
       <div class="skill-card fade-in">
         <div class="skill-card__icon">
-          <i data-lucide="trophy" style="width:24px;height:24px"></i>
+          <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-trophy"/></svg>
         </div>
-        <h3 class="skill-card__title" data-i18n="skills.4.title">Fotball & Sport</h3>
+        <h3 class="skill-card__title" data-i18n="skills.4.title">Fotball og sport</h3>
         <div class="skill-card__items">
           <span class="skill-pill" data-i18n="skills.4.p1">Kretsdommer NFF</span>
           <span class="skill-pill" data-i18n="skills.4.p2">Regelkunnskap</span>
@@ -426,7 +432,7 @@ Personlig nettside for Daniel Eskildsen
 
       <div class="skill-card fade-in">
         <div class="skill-card__icon">
-          <i data-lucide="users" style="width:24px;height:24px"></i>
+          <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-users"/></svg>
         </div>
         <h3 class="skill-card__title" data-i18n="skills.5.title">Personlig</h3>
         <div class="skill-card__items">
@@ -440,7 +446,7 @@ Personlig nettside for Daniel Eskildsen
 
       <div class="skill-card fade-in">
         <div class="skill-card__icon">
-          <i data-lucide="globe" style="width:24px;height:24px"></i>
+          <svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-globe"/></svg>
         </div>
         <h3 class="skill-card__title" data-i18n="skills.6.title">Språk</h3>
         <div class="skill-card__items">
@@ -463,19 +469,19 @@ Personlig nettside for Daniel Eskildsen
 
     <div class="education__card fade-in">
       <div class="education__info">
-        <div class="education__info-label" data-i18n="edu.date">2025 — 2030</div>
-        <h3 class="education__degree" data-i18n="edu.degree">MSc Informasjonsteknologi og Økonomi</h3>
+        <div class="education__info-label" data-i18n="edu.date">2025 – 2030</div>
+        <h3 class="education__degree" data-i18n="edu.degree">MSc informasjonsteknologi og økonomi</h3>
         <p class="education__school" data-i18n="edu.school">Universitetet i Bergen (UiB)</p>
 
         <div class="education__details">
           <span class="education__detail">
-            <i data-lucide="map-pin" style="width:14px;height:14px"></i> <span data-i18n="edu.detail1">Bergen</span>
+            <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-map-pin"/></svg> <span data-i18n="edu.detail1">Bergen</span>
           </span>
           <span class="education__detail">
-            <i data-lucide="calendar" style="width:14px;height:14px"></i> <span data-i18n="edu.detail2">5 år integrert</span>
+            <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-calendar"/></svg> <span data-i18n="edu.detail2">5 år integrert</span>
           </span>
           <span class="education__detail">
-            <i data-lucide="users" style="width:14px;height:14px"></i> <span data-i18n="edu.detail3">Enigma linjeforening</span>
+            <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#i-users"/></svg> <span data-i18n="edu.detail3">Enigma linjeforening</span>
           </span>
         </div>
 
@@ -484,7 +490,7 @@ Personlig nettside for Daniel Eskildsen
           <div class="course-list">
             <span class="tag" data-i18n="edu.course1">Makroøkonomi</span>
             <span class="tag" data-i18n="edu.course2">Datastrukturer</span>
-            <span class="tag" data-i18n="edu.course3">Diskret Matematikk</span>
+            <span class="tag" data-i18n="edu.course3">Diskret matematikk</span>
             <span class="tag" data-i18n="edu.course4">Sannsynlighetsregning</span>
             <span class="tag" data-i18n="edu.course5">Nettverkssikkerhet</span>
             <span class="tag" data-i18n="edu.course6">Pengepolitikk</span>
@@ -496,7 +502,7 @@ Personlig nettside for Daniel Eskildsen
       <div class="education__visual">
         <div class="education__video-wrapper">
           <iframe
-            src="https://www.youtube.com/embed/a8xN86rNrxw?si=hlMH_Sg5NwrILOT"
+            src="https://www.youtube-nocookie.com/embed/a8xN86rNrxw?si=hlMH_Sg5NwrILOT"
             title="Om ITØK-studiet ved UiB"
             data-i18n-title="edu.video.title"
             allowfullscreen
@@ -504,7 +510,7 @@ Personlig nettside for Daniel Eskildsen
           ></iframe>
         </div>
         <a href="https://www4.uib.no/program/informasjonsteknologi-og-okonomi-integrert-masterprogram-sivilingenior" target="_blank" rel="noopener noreferrer" class="btn btn--outline" style="align-self: flex-start;">
-          <i data-lucide="external-link" style="width:16px;height:16px"></i>
+          <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external-link"/></svg>
           <span data-i18n="edu.cta">Les mer om ITØK</span>
         </a>
       </div>
@@ -516,23 +522,23 @@ Personlig nettside for Daniel Eskildsen
 <section class="section" id="prosjekter">
   <div class="section__inner">
     <div class="section__header fade-in">
-      <span class="section__label" data-i18n="projects.label">Prosjekter</span>
-      <h2 class="section__title" data-i18n="projects.title">Nytt prosjekt</h2>
+      <span class="section__label" data-i18n="projects.label">Nytt prosjekt</span>
+      <h2 class="section__title" data-i18n="projects.title">Privatlærer i matematikk i Bergen</h2>
     </div>
 
     <div class="project-card fade-in">
-      <img src="./matte-med-daniel.png" alt="" class="project-card__image" loading="lazy" width="1200" height="630">
+      <img src="./matte-med-daniel.webp" alt="Matte med Daniel – privatundervisning i matematikk" class="project-card__image" loading="lazy" width="1200" height="630">
       <div class="project-card__body">
         <h3 class="project-card__title" data-i18n="projects.1.title">Matte med Daniel</h3>
-        <p class="project-card__desc" data-i18n="projects.1.desc">Privatundervisning i matematikk, én til én, fra 8. trinn til R2. Hver elev får sin egen elevside med timer, oppsummeringer, lekser og øvingsoppgaver, og en plan fram mot prøver og eksamener.</p>
+        <p class="project-card__desc" data-i18n="projects.1.desc">Trenger du hjelp med matte? Jeg gir privattimer én til én, fra 8. trinn på ungdomsskolen til R2 på videregående. Hver elev får sin egen elevside med timer, oppsummeringer, lekser og øvingsoppgaver, og en plan fram mot prøver og eksamen.</p>
         <div class="project-card__tags">
-          <span class="tag" data-i18n="projects.1.tag1">Matematikk</span>
-          <span class="tag" data-i18n="projects.1.tag2">Undervisning</span>
-          <span class="tag" data-i18n="projects.1.tag3">Webutvikling</span>
+          <span class="tag" data-i18n="projects.1.tag1">8.–10. trinn</span>
+          <span class="tag" data-i18n="projects.1.tag2">1P, 1T og 2P</span>
+          <span class="tag" data-i18n="projects.1.tag3">R1, R2, S1 og S2</span>
         </div>
         <a href="https://classes.eskildsen.no" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-          <i data-lucide="external-link" style="width:16px;height:16px"></i>
-          <span data-i18n="projects.1.cta">Besøk classes.eskildsen.no</span>
+          <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external-link"/></svg>
+          <span data-i18n="projects.1.cta">Se privattimer i matte</span>
         </a>
       </div>
     </div>
@@ -545,31 +551,31 @@ Personlig nettside for Daniel Eskildsen
     <div class="section__header fade-in">
       <span class="section__label" data-i18n="acad.label">Akademiske interesser</span>
       <h2 class="section__title" data-i18n="acad.title">Faglig nysgjerrighet</h2>
-      <p class="section__description" data-i18n="acad.description">Temaer jeg fordyper meg i — fra pengepolitikk til algoritmeoptimering.</p>
+      <p class="section__description" data-i18n="acad.description">Temaer jeg fordyper meg i – fra pengepolitikk til algoritmeoptimering.</p>
     </div>
 
     <div class="academic__grid">
       <div class="academic-card fade-in">
         <div class="academic-card__type" data-i18n="acad.1.type">Makroøkonomi</div>
-        <div class="academic-card__title" data-i18n="acad.1.title">Pengepolitikk og rentedynamikk</div>
+        <h3 class="academic-card__title" data-i18n="acad.1.title">Pengepolitikk og rentedynamikk</h3>
         <div class="academic-card__meta" data-i18n="acad.1.meta">Norges Bank, inflasjonsstyring, Taylor-regelen</div>
       </div>
 
       <div class="academic-card fade-in">
         <div class="academic-card__type" data-i18n="acad.2.type">Markedsanalyse</div>
-        <div class="academic-card__title" data-i18n="acad.2.title">Arbitrasje og markedsanalyse</div>
+        <h3 class="academic-card__title" data-i18n="acad.2.title">Arbitrasje og markedsanalyse</h3>
         <div class="academic-card__meta" data-i18n="acad.2.meta">Verdipapiranalyse, aksjemarkeder, porteføljeoptimering</div>
       </div>
 
       <div class="academic-card fade-in">
         <div class="academic-card__type" data-i18n="acad.3.type">Informatikk</div>
-        <div class="academic-card__title" data-i18n="acad.3.title">Algoritmer og datastrukturer</div>
+        <h3 class="academic-card__title" data-i18n="acad.3.title">Algoritmer og datastrukturer</h3>
         <div class="academic-card__meta" data-i18n="acad.3.meta">Python-optimering, kompleksitetsanalyse, grafalgoritmer</div>
       </div>
 
       <div class="academic-card fade-in">
         <div class="academic-card__type" data-i18n="acad.4.type">Matematikk</div>
-        <div class="academic-card__title" data-i18n="acad.4.title">Sannsynlighetsregning og statistikk</div>
+        <h3 class="academic-card__title" data-i18n="acad.4.title">Sannsynlighetsregning og statistikk</h3>
         <div class="academic-card__meta" data-i18n="acad.4.meta">Bayesiansk inferens, stokastiske prosesser, hypotesetesting</div>
       </div>
     </div>
@@ -582,7 +588,7 @@ Personlig nettside for Daniel Eskildsen
     <header class="section__header contact-header fade-in">
       <p class="section__label" data-i18n="contact.label">Kontakt</p>
       <h2 class="section__title" data-i18n="contact.title">Si hei</h2>
-      <p class="section__description" data-i18n="contact.description">Åpen for muligheter, samarbeid, og en god prat.</p>
+      <p class="section__description" data-i18n="contact.description">Åpen for muligheter, samarbeid og en god prat.</p>
     </header>
 
     <div class="contact-layout contact__grid">
@@ -590,20 +596,21 @@ Personlig nettside for Daniel Eskildsen
         <form class="contact-form contact__form contact__form--main" action="send-mail.php" method="POST">
           <div class="form-group">
             <label for="name" data-i18n="contact.form.name.label">Navn</label>
-            <input type="text" id="name" name="name" placeholder="Ditt navn" data-i18n-placeholder="contact.form.name.placeholder" minlength="2" maxlength="100" required>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Ditt navn" data-i18n-placeholder="contact.form.name.placeholder" minlength="2" maxlength="100" required>
           </div>
           <div class="form-group">
             <label for="email" data-i18n="contact.form.email.label">E-post</label>
-            <input type="email" id="email" name="email" placeholder="din@epost.no" data-i18n-placeholder="contact.form.email.placeholder" maxlength="254" required>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="din@epost.no" data-i18n-placeholder="contact.form.email.placeholder" maxlength="254" required>
           </div>
           <div class="form-group">
             <label for="message" data-i18n="contact.form.message.label">Melding</label>
             <textarea id="message" name="message" placeholder="Skriv en melding..." data-i18n-placeholder="contact.form.message.placeholder" minlength="10" maxlength="2000" required></textarea>
           </div>
           <button type="submit" class="btn btn--primary">
-            <i data-lucide="send" style="width:16px;height:16px"></i>
+            <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-send"/></svg>
             <span data-i18n="contact.form.submit">Send melding</span>
           </button>
+          <p class="form-status" role="status"></p>
         </form>
 
         <div class="contact-links-row">
@@ -611,7 +618,7 @@ Personlig nettside for Daniel Eskildsen
             href="mailto:daniel@eskildsen.no"
             class="contact-link-card"
           >
-            <span class="contact-link-icon email-icon" aria-hidden="true">@</span>
+            <span class="contact-link-icon"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-mail"/></svg></span>
             <span class="contact-link-text">
               <span class="contact-link-label" data-i18n="contact.booking.link.email">E-post</span>
               <span class="contact-link-username">daniel@eskildsen.no</span>
@@ -621,10 +628,10 @@ Personlig nettside for Daniel Eskildsen
           <a
             href="https://www.linkedin.com/in/danieskild"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="contact-link-card"
           >
-            <span class="contact-link-icon linkedin-icon" aria-hidden="true">in</span>
+            <span class="contact-link-icon"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
             <span class="contact-link-text">
               <span class="contact-link-label" data-i18n="contact.booking.link.linkedin">LinkedIn</span>
               <span class="contact-link-username">Daniel Eskildsen</span>
@@ -634,10 +641,10 @@ Personlig nettside for Daniel Eskildsen
           <a
             href="https://github.com/danieskild"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             class="contact-link-card"
           >
-            <span class="contact-link-icon github-icon" aria-hidden="true">GH</span>
+            <span class="contact-link-icon"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-github"/></svg></span>
             <span class="contact-link-text">
               <span class="contact-link-label" data-i18n="contact.booking.link.github">GitHub</span>
               <span class="contact-link-username">danieskild</span>
@@ -657,8 +664,10 @@ Personlig nettside for Daniel Eskildsen
   </div>
 </section>
 
+</main>
+
 <!-- ============ MARQUEE ============ -->
-<div class="marquee-section marquee-section--compact">
+<div class="marquee-section marquee-section--compact" aria-hidden="true">
   <div class="marquee-track">
     <span>ITØK</span>
     <span>•</span>
@@ -720,190 +729,102 @@ Personlig nettside for Daniel Eskildsen
         <path d="M8 8h8c5.5 0 10 4.5 10 10s-4.5 10-10 10H8V8z" stroke="currentColor" stroke-width="2" fill="none"/>
         <path d="M22 8h6M22 18h6M22 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
       </svg>
-      <span data-i18n="footer.copy">&copy; 2026 Daniel Eskildsen. Bergen, Norge.</span>
+      <span data-i18n="footer.copy">&copy; <span class="year">2026</span> Daniel Eskildsen. Bergen, Norge.</span>
     </div>
     <div class="footer__right">
       <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">
-        Created with love and affection (and AI) 
+        Created with love and affection (and AI)
       </a>
     </div>
   </div>
 </footer>
 
 <!-- ============ SCRIPTS ============ -->
-<script type="module">
-import * as THREE from 'three';
-
-// ========= THREE.JS PARTICLE MESH BACKGROUND =========
-(function initBackground() {
+<script>
+// ========= PARTIKKELBAKGRUNN =========
+(function () {
   const canvas = document.getElementById('bg-canvas');
-  const reducedMode =
-    matchMedia('(pointer: coarse)').matches ||
-    matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 6);
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = matchMedia('(pointer: coarse)').matches || innerWidth < 768;
+  const count = small ? 110 : 320;
+  const between = (size) => (Math.random() - 0.5) * size;
+  const points = Array.from({ length: count }, () => ({
+    x: between(12), y: between(12), z: between(8),
+    vx: between(0.004), vy: between(0.004), vz: between(0.002)
+  }));
 
-  if (!canvas) return;
+  let width, height, rotX = 0, rotY = 0, mouseX = 0, mouseY = 0;
 
-  if (reducedMode) {
-    canvas.style.opacity = '0.35';
+  function resize() {
+    const ratio = Math.min(devicePixelRatio, 2);
+    width = innerWidth;
+    height = innerHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (still) draw();
   }
 
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  function draw() {
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--color-primary');
+    const scale = height * 0.87;
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX), cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = ctx.strokeStyle = color;
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 5;
-
-  // Particles
-  const particleCount = reducedMode ? 220 : 800;
-  const positions = new Float32Array(particleCount * 3);
-  const velocities = new Float32Array(particleCount * 3);
-  for (let i = 0; i < particleCount * 3; i += 3) {
-    positions[i]     = (Math.random() - 0.5) * 12;
-    positions[i + 1] = (Math.random() - 0.5) * 12;
-    positions[i + 2] = (Math.random() - 0.5) * 8;
-    velocities[i]     = (Math.random() - 0.5) * 0.002;
-    velocities[i + 1] = (Math.random() - 0.5) * 0.002;
-    velocities[i + 2] = (Math.random() - 0.5) * 0.001;
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-  const material = new THREE.PointsMaterial({
-    size: 0.025,
-    color: new THREE.Color(0x4d7cff),
-    transparent: true,
-    opacity: 0.6,
-    sizeAttenuation: true
-  });
-
-  const particles = new THREE.Points(geometry, material);
-  scene.add(particles);
-
-  // Mesh lines between nearby particles
-  const linesMaterial = new THREE.LineBasicMaterial({
-    color: 0x4d7cff,
-    transparent: true,
-    opacity: 0.08
-  });
-
-  let linesGeometry = new THREE.BufferGeometry();
-  const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
-  scene.add(linesMesh);
-  let frameCounter = 0;
-
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
-  });
-
-  function animate() {
-    requestAnimationFrame(animate);
-
-    const pos = geometry.attributes.position.array;
-    for (let i = 0; i < pos.length; i += 3) {
-      pos[i]     += velocities[i];
-      pos[i + 1] += velocities[i + 1];
-      pos[i + 2] += velocities[i + 2];
-
-      // Bounce
-      if (Math.abs(pos[i]) > 6) velocities[i] *= -1;
-      if (Math.abs(pos[i + 1]) > 6) velocities[i + 1] *= -1;
-      if (Math.abs(pos[i + 2]) > 4) velocities[i + 2] *= -1;
+    // Drei punktene etter musen, og projiser fra 3D til skjermen.
+    const seen = [];
+    for (const p of points) {
+      const x = p.x * cosY + p.z * sinY;
+      const z1 = p.z * cosY - p.x * sinY;
+      const y = p.y * cosX - z1 * sinX;
+      const depth = 5 - (z1 * cosX + p.y * sinX);
+      if (depth > 0.8) seen.push({ p, x: width / 2 + x / depth * scale, y: height / 2 + y / depth * scale, size: 9 / depth });
     }
-    geometry.attributes.position.needsUpdate = true;
 
-    // Rebuild line mesh less frequently on lower-power devices.
-    frameCounter += 1;
-    const lineUpdateInterval = reducedMode ? 3 : 2;
-    if (frameCounter % lineUpdateInterval === 0) {
-      const linePositions = [];
-      const maxDist = reducedMode ? 0.9 : 1.2;
-      const neighborWindow = reducedMode ? 10 : 30;
-
-      for (let i = 0; i < particleCount; i++) {
-        for (let j = i + 1; j < Math.min(i + neighborWindow, particleCount); j++) {
-          const dx = pos[i*3] - pos[j*3];
-          const dy = pos[i*3+1] - pos[j*3+1];
-          const dz = pos[i*3+2] - pos[j*3+2];
-          const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
-          if (dist < maxDist) {
-            linePositions.push(pos[i*3], pos[i*3+1], pos[i*3+2]);
-            linePositions.push(pos[j*3], pos[j*3+1], pos[j*3+2]);
-          }
+    ctx.globalAlpha = 0.1;
+    ctx.beginPath();
+    for (let i = 0; i < seen.length; i++) {
+      for (let j = i + 1; j < Math.min(i + 40, seen.length); j++) {
+        const a = seen[i], b = seen[j];
+        if (Math.hypot(a.p.x - b.p.x, a.p.y - b.p.y, a.p.z - b.p.z) < 1.4) {
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
         }
       }
-
-      linesGeometry.dispose();
-      linesGeometry = new THREE.BufferGeometry();
-      linesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-      linesMesh.geometry = linesGeometry;
     }
+    ctx.stroke();
 
-    // Mouse-driven rotation
-    particles.rotation.y += (mouseX * 0.3 - particles.rotation.y) * 0.02;
-    particles.rotation.x += (mouseY * 0.3 - particles.rotation.x) * 0.02;
-    linesMesh.rotation.copy(particles.rotation);
-
-    renderer.render(scene, camera);
+    ctx.globalAlpha = 0.5;
+    for (const s of seen) ctx.fillRect(s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
   }
 
-  animate();
+  function animate() {
+    for (const p of points) {
+      p.x += p.vx; p.y += p.vy; p.z += p.vz;
+      if (Math.abs(p.x) > 6) p.vx *= -1;
+      if (Math.abs(p.y) > 6) p.vy *= -1;
+      if (Math.abs(p.z) > 4) p.vz *= -1;
+    }
+    rotY += (mouseX * 0.15 - rotY) * 0.02;
+    rotX += (mouseY * 0.15 - rotX) * 0.02;
+    draw();
+    requestAnimationFrame(animate);
+  }
 
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+  addEventListener('resize', resize);
+  resize();
+  if (still) {
+    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+    return;
+  }
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX / width - 0.5;
+    mouseY = e.clientY / height - 0.5;
   });
-
-  // Update particle color based on theme
-  function updateThemeColors() {
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    material.color.set(isDark ? 0x4d7cff : 0x3358d4);
-    material.opacity = isDark ? 0.6 : 0.4;
-    linesMaterial.color.set(isDark ? 0x4d7cff : 0x3358d4);
-    linesMaterial.opacity = isDark ? 0.08 : 0.05;
-  }
-
-  const observer = new MutationObserver(updateThemeColors);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  animate();
 })();
-</script>
-
-<script>
-// ========= INITIALIZE LUCIDE =========
-lucide.createIcons();
-
-// ========= LOADING SCREEN =========
-function hideLoader() {
-  const loader = document.getElementById('loader');
-  if (loader) loader.classList.add('done');
-}
-
-window.addEventListener('load', () => {
-  setTimeout(hideLoader, 800);
-});
-
-window.addEventListener('pageshow', () => {
-  setTimeout(hideLoader, 100);
-});
-
-if (document.readyState !== 'loading') {
-  setTimeout(hideLoader, 1600);
-} else {
-  document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 1600));
-}
-
-setTimeout(hideLoader, 5000);
-
-// ========= SPLITTING.JS =========
-if (typeof Splitting !== 'undefined') {
-  Splitting();
-}
 
 // ========= DARK / LIGHT TOGGLE =========
 (function(){
@@ -928,6 +849,7 @@ if (typeof Splitting !== 'undefined') {
     toggle.addEventListener('click', () => {
       theme = theme === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', theme);
+      try { localStorage.setItem('theme', theme); } catch {}
       updateIcon();
     });
   }
@@ -960,19 +882,22 @@ if (typeof Splitting !== 'undefined') {
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
 
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
-    });
-
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileMenu.classList.remove('active');
-      });
-    });
+  function setOpen(open) {
+    hamburger.classList.toggle('active', open);
+    mobileMenu.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   }
+
+  hamburger.addEventListener('click', () => setOpen(!mobileMenu.classList.contains('active')));
+  mobileMenu.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => setOpen(false)));
+  matchMedia('(min-width: 769px)').addEventListener('change', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+      setOpen(false);
+      hamburger.focus();
+    }
+  });
 })();
 
 // ========= CUSTOM CURSOR =========
@@ -981,6 +906,8 @@ if (typeof Splitting !== 'undefined') {
   if (!cursor || !matchMedia('(hover: hover)').matches) return;
 
   document.addEventListener('mousemove', (e) => {
+    if (!e.clientX && !e.clientY) return; // nettleseren kan melde (0, 0) før musen er brukt
+    cursor.classList.add('visible');
     cursor.style.left = e.clientX + 'px';
     cursor.style.top = e.clientY + 'px';
   });
@@ -991,162 +918,71 @@ if (typeof Splitting !== 'undefined') {
   });
 })();
 
-// ========= SMOOTH SCROLL FOR NAV LINKS =========
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-
 // ========= CONTACT FORM SUBMIT =========
 (function () {
   const form = document.querySelector('.contact__form');
-  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('.form-status');
+  let shownKey = null;
 
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const submitLabel = submitBtn ? submitBtn.querySelector('[data-i18n="contact.form.submit"]') : null;
-  if (!submitBtn || !submitLabel) return;
-
-  const defaultBackground = submitBtn.style.background;
-
-  function getSubmitText() {
-    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
-      || document.documentElement.getAttribute('data-lang') === 'en';
-    return isEnglish ? 'Send message' : 'Send melding';
+  function show(key) {
+    shownKey = key;
+    status.textContent = key ? translations[currentLang][key] : '';
+    status.classList.toggle('form-status--ok', key === 'form.sent');
   }
 
-  function getSentText() {
-    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
-      || document.documentElement.getAttribute('data-lang') === 'en';
-    return isEnglish ? 'Sent!' : 'Sendt!';
+  // Samme regler som i send-mail.php.
+  function firstError() {
+    const { name, email, message } = form.elements;
+    if (!name.value) return [name, 'name_required'];
+    if (name.value.length < 2) return [name, 'name_short'];
+    if (name.value.length > 100) return [name, 'name_long'];
+    if (!email.value) return [email, 'email_required'];
+    if (!email.checkValidity()) return [email, 'email_invalid'];
+    if (!message.value) return [message, 'message_required'];
+    if (message.value.length < 10) return [message, 'message_short'];
+    if (message.value.length > 2000) return [message, 'message_long'];
+    return null;
   }
 
-  function resetButtonState() {
-    submitBtn.disabled = false;
-    submitBtn.style.background = defaultBackground;
-    submitLabel.textContent = getSubmitText();
-  }
-
-  function getValidationMessages() {
-    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
-      || document.documentElement.getAttribute('data-lang') === 'en';
-
-    if (isEnglish) {
-      return {
-        name_required: 'Name is required.',
-        name_short: 'Name must be at least 2 characters.',
-        name_long: 'Name is too long (max 100 characters).',
-        email_required: 'Email is required.',
-        email_invalid: 'Please enter a valid email address.',
-        message_required: 'Message is required.',
-        message_short: 'Message must be at least 10 characters.',
-        message_long: 'Message is too long (max 2000 characters).',
-      };
-    }
-
-    return {
-      name_required: 'Navn er påkrevd.',
-      name_short: 'Navn må være minst 2 tegn.',
-      name_long: 'Navn er for langt (maks 100 tegn).',
-      email_required: 'E-post er påkrevd.',
-      email_invalid: 'Skriv inn en gyldig e-postadresse.',
-      message_required: 'Melding er påkrevd.',
-      message_short: 'Meldingen må være minst 10 tegn.',
-      message_long: 'Meldingen er for lang (maks 2000 tegn).',
-    };
-  }
+  form.noValidate = true;
+  addEventListener('languagechange', () => show(shownKey));
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    for (const field of ['name', 'email', 'message']) {
+      form.elements[field].value = form.elements[field].value.trim();
+      form.elements[field].removeAttribute('aria-invalid');
+    }
 
-    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
-      || document.documentElement.getAttribute('data-lang') === 'en';
-    const validationMessages = getValidationMessages();
-
-    const nameInput = form.querySelector('#name');
-    const emailInput = form.querySelector('#email');
-    const messageInput = form.querySelector('#message');
-
-    if (!nameInput || !emailInput || !messageInput) return;
-
-    nameInput.value = nameInput.value.trim();
-    emailInput.value = emailInput.value.trim();
-    messageInput.value = messageInput.value.trim();
-
-    if (!nameInput.value) {
-      alert(validationMessages.name_required);
-      nameInput.focus();
+    const error = firstError();
+    if (error) {
+      error[0].setAttribute('aria-invalid', 'true');
+      error[0].focus();
+      show('form.' + error[1]);
       return;
     }
 
-    if (nameInput.value.length < 2) {
-      alert(validationMessages.name_short);
-      nameInput.focus();
-      return;
-    }
-
-    if (!emailInput.value) {
-      alert(validationMessages.email_required);
-      emailInput.focus();
-      return;
-    }
-
-    if (!emailInput.checkValidity()) {
-      alert(validationMessages.email_invalid);
-      emailInput.focus();
-      return;
-    }
-
-    if (!messageInput.value) {
-      alert(validationMessages.message_required);
-      messageInput.focus();
-      return;
-    }
-
-    if (messageInput.value.length < 10) {
-      alert(validationMessages.message_short);
-      messageInput.focus();
-      return;
-    }
-
-    submitBtn.disabled = true;
-
+    show(null);
+    button.disabled = true;
     try {
-      const response = await fetch(form.action || 'send-mail.php', {
+      const response = await fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
-        headers: {
-          Accept: 'application/json',
-        },
+        headers: { Accept: 'application/json' },
       });
-
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok || payload.status !== 'ok') {
-        if (payload.code === 'validation_error' && payload.errors) {
-          const firstErrorCode = Object.values(payload.errors)[0];
-          const firstErrorMessage = validationMessages[firstErrorCode] || (isEnglish ? 'Validation failed.' : 'Valideringen feilet.');
-          throw new Error(firstErrorMessage);
-        }
-
-        throw new Error(payload.message || (isEnglish ? 'Could not send message.' : 'Kunne ikke sende meldingen.'));
+      const result = await response.json();
+      if (response.ok && result.status === 'ok') {
+        form.reset();
+        show('form.sent');
+      } else {
+        const code = result.errors ? Object.values(result.errors)[0] : result.code;
+        show(translations.no['form.' + code] ? 'form.' + code : 'form.failed');
       }
-
-      form.reset();
-      submitLabel.textContent = getSentText();
-      submitBtn.style.background = 'var(--color-success)';
-      setTimeout(resetButtonState, 2500);
-    } catch (error) {
-      const fallbackMessage = isEnglish
-        ? 'Could not send message right now. Please try again shortly.'
-        : 'Kunne ikke sende melding akkurat nå. Prøv igjen om litt.';
-
-      alert(error instanceof Error && error.message ? error.message : fallbackMessage);
-      resetButtonState();
+    } catch {
+      show('form.failed');
     }
+    button.disabled = false;
   });
 })();
 
@@ -1176,6 +1012,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
     const ageStat = document.getElementById('age-stat');
     if (ageStat && ageStat.textContent !== String(age)) ageStat.textContent = age;
+    document.querySelectorAll('.year').forEach(el => { el.textContent = new Date().getFullYear(); });
   }
   
   // Update on page load
@@ -1243,23 +1080,27 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 })();
 
 // ========= FALLBACK SCROLL ANIMATIONS (for browsers without animation-timeline) =========
-if (!CSS.supports('animation-timeline: scroll()')) {
+if (!CSS.supports('animation-timeline: scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.style.opacity = '1';
-        entry.target.style.clipPath = 'none';
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.fade-in, .reveal-up').forEach(el => {
+  document.querySelectorAll('.fade-in').forEach(el => {
     el.style.opacity = '0';
     el.style.transition = 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
     observer.observe(el);
   });
 }
+
+// ========= HUSK SPRÅKVALG =========
+try {
+  if (localStorage.getItem('lang') === 'en') setLanguage('en');
+} catch {}
 </script>
 
 </body>
