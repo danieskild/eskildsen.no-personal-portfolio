@@ -35,13 +35,10 @@ PUBLISERES = [
     ("FancyDE.png", "", ""),
     ("FancyDETRANSPARENT.png", "", ""),
     ("android-chrome-512x512.png", "", ""),
-    ("hacker/*", "", ""),
-    ("predictions-site/*", "predictions-site/", "predictions/"),
 ]
 
-# Vinner alltid over PUBLISERES. Predictions-dataene lages utenfor repoet.
+# Vinner alltid over PUBLISERES.
 ALDRI = [
-    "predictions-site/data/*",
     "finance.html",
     "market-data.php",
     "beholdning*",

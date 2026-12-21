@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Vis nettsiden lokalt: python3 scripts/forhandsvis.py [port]
 
-/predictions/ vises fra predictions-site/, som på den ekte siden.
 PHP kjøres ikke. Kontaktskjemaet får et liksom-svar og sender ingen e-post.
 """
 import http.server
@@ -15,11 +14,6 @@ ROT = Path(__file__).resolve().parent.parent
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROT), **kwargs)
-
-    def translate_path(self, path):
-        if path.split("?")[0].split("#")[0].startswith("/predictions/"):
-            path = path.replace("/predictions/", "/predictions-site/", 1)
-        return super().translate_path(path)
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
