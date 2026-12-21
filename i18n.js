@@ -6,8 +6,7 @@ const translations = {
     "nav.experience": "Erfaring",
     "nav.skills": "Ferdigheter",
     "nav.education": "Utdanning",
-    "nav.home": "Hjem",
-    "nav.booking": "Book tid",
+    "nav.projects": "Prosjekter",
     "nav.contact": "Kontakt",
 
     // Theme toggle
@@ -149,11 +148,15 @@ const translations = {
     "edu.video.title": "Om ITØK-studiet ved UiB",
     "edu.cta": "Les mer om ITØK",
 
-
-    // Booking
-    "booking.label": "Book tid",
-    "booking.title": "La oss møtes",
-    "booking.description": "Velg en tid som passer deg direkte i kalenderen min.",
+    // Projects
+    "projects.label": "Prosjekter",
+    "projects.title": "Nytt prosjekt",
+    "projects.1.title": "Matte med Daniel",
+    "projects.1.desc": "Privatundervisning i matematikk, én til én, fra 8. trinn til R2. Hver elev får sin egen elevside med timer, oppsummeringer, lekser og øvingsoppgaver, og en plan fram mot prøver og eksamener.",
+    "projects.1.tag1": "Matematikk",
+    "projects.1.tag2": "Undervisning",
+    "projects.1.tag3": "Webutvikling",
+    "projects.1.cta": "Besøk classes.eskildsen.no",
 
     // Academic interests
     "acad.label": "Akademiske interesser",
@@ -172,20 +175,10 @@ const translations = {
     "acad.4.title": "Sannsynlighetsregning og statistikk",
     "acad.4.meta": "Bayesiansk inferens, stokastiske prosesser, hypotesetesting",
 
-    // GitHub
-    "github.title": "GitHub",
-    "github.desc": "Sjekk ut prosjektene mine — fra Python-algoritmer til nettverkseksperimenter.",
-    "github.cta": "Gå til GitHub",
-
     // Contact
     "contact.label": "Kontakt",
     "contact.title": "Si hei",
     "contact.description": "Åpen for muligheter, samarbeid, og en god prat.",
-    "contact.info.title": "La oss snakke",
-    "contact.info.desc": "Enten du har et prosjekt, en stilling, eller bare vil ta en kaffe i Bergen — send meg en melding.",
-    "contact.channel.email": "E-post",
-    "contact.channel.linkedin": "LinkedIn",
-    "contact.channel.github": "GitHub",
     "contact.form.name.label": "Navn",
     "contact.form.name.placeholder": "Ditt navn",
     "contact.form.email.label": "E-post",
@@ -193,18 +186,13 @@ const translations = {
     "contact.form.message.label": "Melding",
     "contact.form.message.placeholder": "Skriv en melding...",
     "contact.form.submit": "Send melding",
-    "contact.form.sent": "Sendt!",
     "contact.booking.title": "Book en prat",
-    "contact.booking.desc": "Vil du ta en kort prat om et prosjekt, sommerjobb eller samarbeid? Book et tidspunkt som passer deg.",
-    "contact.booking.cta.book": "Book tid",
-    "contact.booking.cta.email": "Send e-post",
     "contact.booking.link.linkedin": "LinkedIn",
     "contact.booking.link.email": "E-post",
     "contact.booking.link.github": "GitHub",
 
     // Footer
     "footer.copy": "&copy; 2026 Daniel Eskildsen. Bergen, Norge.",
-    "footer.credit": "&copy; 2026 Daniel Eskildsen. Designet og utviklet av meg.",
 
     // Hamburger / menu
     "hamburger.label": "Meny"
@@ -216,8 +204,7 @@ const translations = {
     "nav.experience": "Experience",
     "nav.skills": "Skills",
     "nav.education": "Education",
-    "nav.home": "Home",
-    "nav.booking": "Book a meeting",
+    "nav.projects": "Projects",
     "nav.contact": "Contact",
 
     // Theme toggle
@@ -359,11 +346,15 @@ const translations = {
     "edu.video.title": "About the ITØK program at UiB",
     "edu.cta": "Read more about ITØK",
 
-
-    // Booking
-    "booking.label": "Book a meeting",
-    "booking.title": "Let's meet",
-    "booking.description": "Pick a time that works directly in my calendar.",
+    // Projects
+    "projects.label": "Projects",
+    "projects.title": "New project",
+    "projects.1.title": "Matte med Daniel",
+    "projects.1.desc": "One-to-one math tutoring, from 8th grade through R2, the most advanced math course in Norwegian high school. Each student gets their own page with lessons, summaries, homework and practice problems, plus a plan leading up to tests and exams.",
+    "projects.1.tag1": "Mathematics",
+    "projects.1.tag2": "Teaching",
+    "projects.1.tag3": "Web development",
+    "projects.1.cta": "Visit classes.eskildsen.no",
 
     // Academic interests
     "acad.label": "Academic Interests",
@@ -382,20 +373,10 @@ const translations = {
     "acad.4.title": "Probability theory and statistics",
     "acad.4.meta": "Bayesian inference, stochastic processes, hypothesis testing",
 
-    // GitHub
-    "github.title": "GitHub",
-    "github.desc": "Check out my projects — from Python algorithms to network experiments.",
-    "github.cta": "Go to GitHub",
-
     // Contact
     "contact.label": "Contact",
     "contact.title": "Say hello",
     "contact.description": "Open for opportunities, collaboration, and a good conversation.",
-    "contact.info.title": "Let's talk",
-    "contact.info.desc": "Whether you have a project, a position, or just want to grab a coffee in Bergen — send me a message.",
-    "contact.channel.email": "Email",
-    "contact.channel.linkedin": "LinkedIn",
-    "contact.channel.github": "GitHub",
     "contact.form.name.label": "Name",
     "contact.form.name.placeholder": "Your name",
     "contact.form.email.label": "Email",
@@ -403,18 +384,13 @@ const translations = {
     "contact.form.message.label": "Message",
     "contact.form.message.placeholder": "Write a message...",
     "contact.form.submit": "Send message",
-    "contact.form.sent": "Sent!",
     "contact.booking.title": "Book a chat",
-    "contact.booking.desc": "Would you like a short chat about a project, summer job, or collaboration? Book a time that works for you.",
-    "contact.booking.cta.book": "Book a meeting",
-    "contact.booking.cta.email": "Send email",
     "contact.booking.link.linkedin": "LinkedIn",
     "contact.booking.link.email": "Email",
     "contact.booking.link.github": "GitHub",
 
     // Footer
     "footer.copy": "&copy; 2026 Daniel Eskildsen. Bergen, Norway.",
-    "footer.credit": "&copy; 2026 Daniel Eskildsen. Designed and developed by me.",
 
     // Hamburger / menu
     "hamburger.label": "Menu"
