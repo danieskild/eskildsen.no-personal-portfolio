@@ -1,18 +1,14 @@
 ---
 name: publiser
-description: Publiser endringer til eskildsen.no, med diff, backup og bekreftelse
+description: Publiser endringene til eskildsen.no
 disable-model-invocation: true
 ---
 
-Publiser nettsiden i denne rekkefølgen:
+1. Sjekk `git status`. Commit det som hører til endringen, på en egen branch.
+2. Hent `origin/main` og slå den sammen med branchen. Main kan ha fått endringer fra one.com.
+3. Push, og lag en pull request hvis den ikke finnes. Vent til «sjekk» er grønn.
+4. Oppsummer hva som blir endret på den ekte siden, og nevn spesielt filer som slettes. Vent på et tydelig ja fra Daniel. Et ja til en tidligere endring gjelder ikke.
+5. Merge pull requesten. Kan du ikke det herfra, gi Daniel lenken.
+6. Vent til «Synk med one.com» er ferdig på `main`, og sjekk at endringen vises på https://eskildsen.no.
 
-1. Kjør `git status` og sjekk hvilken branch du er på. Er noe ikke committet, vis det og spør om det skal committes. Er du ikke på `main`, si fra og spør om det er riktig versjon.
-2. Kjør `python3 scripts/publiser.py --diff`. Den laster ikke opp noe.
-3. Oppsummer kort hva som blir endret på den ekte siden. Pek på alt som ser utilsiktet ut.
-4. Vent på et tydelig ja fra Daniel i chatten. Et ja fra tidligere gjelder ikke for denne publiseringen.
-5. Kjør `python3 scripts/publiser.py --ja`.
-6. Åpne eller hent https://eskildsen.no og sjekk at endringen er synlig. Oppgi kommandoen for å angre, som skriptet skriver ut.
-
-Hvis skriptet stopper, forklar hvorfor. Ikke last opp på en annen måte.
-
-Hvis det melder at filer er endret på serveren uten å være i Git, vis hva som er forskjellig og spør om endringene skal hentes inn. Bruk `--overskriv-live` bare når Daniel sier at de skal forkastes.
+Feiler synken, les loggen og forklar hvorfor. Ikke last opp på en annen måte.

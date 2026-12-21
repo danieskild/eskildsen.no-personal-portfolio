@@ -1,18 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python3 scripts/publiser.py)",
-      "Bash(python3 scripts/publiser.py --diff)",
-      "Bash(python3 scripts/forhandsvis.py)"
-    ],
-    "ask": [
-      "Bash(python3 scripts/publiser.py --ja:*)",
-      "Bash(python3 scripts/publiser.py --gjenopprett:*)"
+      "Bash(python3 scripts/forhandsvis.py)",
+      "Bash(python3 -m unittest discover -s scripts)"
     ],
     "deny": [
-      "Bash(security:*)",
-      "Bash(scripts/askpass.sh:*)",
-      "Bash(./scripts/askpass.sh:*)"
+      "Bash(git push origin main:*)",
+      "Bash(git push origin live:*)",
+      "Bash(git push --force:*)"
     ]
   }
 }

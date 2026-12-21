@@ -2,10 +2,8 @@ node_modules
 .next
 .DS_Store
 
-# Publisering
+# Hemmeligheter og lokale filer
 .env*
-!.env.deploy.example
-backups/
 __pycache__/
 
 # Private finansfiler. Repoet er offentlig.
