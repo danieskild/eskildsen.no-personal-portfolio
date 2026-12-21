@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #000;
+  color: #00ff66;
+  font-family: "Courier New", Courier, monospace;
+}
+
+body {
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.2;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 102, 0.08) 0,
+    rgba(0, 255, 102, 0.08) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.hacker-ui {
+  width: 100%;
+  max-width: 980px;
+  position: relative;
+  z-index: 2;
+}
+
+.boot-line {
+  margin: 0 0 14px;
+  letter-spacing: 0.04em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.action-btn {
+  border: 1px solid #00aa44;
+  background: #020202;
+  color: #00ff66;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.action-btn:hover,
+.action-btn:focus-visible {
+  background: #062d13;
+  outline: none;
+}
+
+.terminal {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.3;
+  min-height: 60vh;
+}
+
+.terminal::after {
+  content: "_";
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink-cursor 900ms steps(1, end) infinite;
+}
+
+@keyframes blink-cursor {
+  50% {
+    opacity: 0;
+  }
+}

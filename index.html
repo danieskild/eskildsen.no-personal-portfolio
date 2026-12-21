@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="no" data-lang="no" data-theme="dark">
+<head>
+<!--
+Personlig nettside for Daniel Eskildsen
+-->
+
+<!-- SEO Meta Tags -->
+<meta name="generator" content="Daniel Eskildsen">
+<meta name="author" content="Daniel Eskildsen">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  document.documentElement.setAttribute(
+    'data-theme',
+    matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  );
+</script>
+<link rel="icon" type="image/png" href="FancyDETRANSPARENT.png">
+<title>Daniel Eskildsen — IT & Økonomi | Bergen</title>
+<meta name="description" content="Daniel Eskildsen — MSc-student i informasjonsteknologi og økonomi ved UiB. Åpen for utfordringer. Basert i Bergen.">
+<link rel="canonical" href="https://eskildsen.no/">
+<meta property="og:title" content="Daniel Eskildsen — IT & Økonomi">
+<meta property="og:description" content="Personlig nettside for Daniel Eskildsen. Student. Åpen for utfordringer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eskildsen.no/">
+<meta property="og:image" content="https://eskildsen.no/daniel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daniel Eskildsen — IT & Økonomi">
+<meta name="twitter:description" content="Personlig nettside for Daniel Eskildsen. Student. Åpen for utfordringer.">
+<meta name="twitter:image" content="https://eskildsen.no/daniel.jpg">
+
+<!-- Fonts -->
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+
+<!-- Icons (Lucide) -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Three.js -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/"
+  }
+}
+</script>
+
+<!-- Splitting.js for text animation -->
+<link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+<script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+
+<!-- i18n -->
+<script src="./i18n.js?v=20260331"></script>
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Daniel Eskildsen",
+  "url": "https://eskildsen.no",
+  "jobTitle": "MSc Student, Information Technology and Economics",
+  "worksFor": {
+    "@type": "EducationalOrganization",
+    "name": "Universitetet i Bergen"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bergen",
+    "addressRegion": "Vestland",
+    "addressCountry": "NO"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/danieskild",
+    "https://github.com/danieskild"
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+  <div class="loader__text">DE</div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="custom-cursor" id="cursor"></div>
+
+<!-- Three.js Background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__logo" aria-label="Daniel Eskildsen">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-label="DE logo">
+      <rect width="36" height="36" rx="8" fill="currentColor" opacity="0.1"/>
+      <path d="M8 8h8c5.5 0 10 4.5 10 10s-4.5 10-10 10H8V8z" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M22 8h6M22 18h6M22 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="nav__logo-text">eskildsen</span>
+  </a>
+
+  <ul class="nav__links" role="list">
+    <li><a href="#om" data-i18n="nav.about">Om meg</a></li>
+    <li><a href="#erfaring" data-i18n="nav.experience">Erfaring</a></li>
+    <li><a href="#ferdigheter" data-i18n="nav.skills">Ferdigheter</a></li>
+    <li><a href="#utdanning" data-i18n="nav.education">Utdanning</a></li>
+    <li><a href="#prosjekter" data-i18n="nav.travel">Prosjekter</a></li>
+    <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+  </ul>
+
+  <div class="nav__actions">
+    <button class="lang-toggle" onclick="toggleLanguage()" aria-label="Switch to English">EN</button>
+    <button class="theme-toggle" data-theme-toggle aria-label="Bytt til lys modus">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+    <button class="nav__hamburger" id="hamburger" data-i18n-aria="hamburger.label" aria-label="Meny">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#om" class="mobile-menu__link" data-i18n="nav.about">Om meg</a>
+  <a href="#erfaring" class="mobile-menu__link" data-i18n="nav.experience">Erfaring</a>
+  <a href="#ferdigheter" class="mobile-menu__link" data-i18n="nav.skills">Ferdigheter</a>
+  <a href="#utdanning" class="mobile-menu__link" data-i18n="nav.education">Utdanning</a>
+  <a href="#prosjekter" class="mobile-menu__link" data-i18n="nav.travel">Prosjekter</a>
+  <a href="#kontakt" class="mobile-menu__link" data-i18n="nav.contact">Kontakt</a>
+  <button class="mobile-lang-toggle" onclick="toggleLanguage(); document.getElementById('hamburger').classList.remove('active'); document.getElementById('mobileMenu').classList.remove('active');">English</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__content">
+    <div class="hero__badge">
+      <i data-lucide="zap" style="width:14px;height:14px"></i>
+      <span data-i18n="hero.badge">MSc Informasjonsteknologi & Økonomi</span>
+    </div>
+    <h1 class="hero__name">Daniel Eskildsen</h1>
+    <p class="hero__subtitle" data-i18n="hero.subtitle">
+      Student ved UiB. Åpen for utfordringer. Basert i Bergen.
+    </p>
+    <div class="hero__cta-group">
+      <a href="https://booking.eskildsen.no" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+        <i data-lucide="calendar-check" style="width:16px;height:16px"></i>
+        <span data-i18n="hero.cta">Book tid</span>
+      </a>
+      <a href="https://www.linkedin.com/in/danieskild" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+        <i class="fa-brands fa-linkedin"></i>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="hero__scroll-indicator">
+    <span data-i18n="hero.scroll">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span>ITØK</span>
+    <span>•</span>
+    <span>Bergen</span>
+    <span>•</span>
+    <span>Python</span>
+    <span>•</span>
+    <span data-i18n="marquee.fotball">Fotball</span>
+    <span>•</span>
+    <span data-i18n="marquee.kretsdommer">Kretsdommer</span>
+    <span>•</span>
+    <span data-i18n="marquee.forsvaret">Forsvaret</span>
+    <span>•</span>
+    <span data-i18n="marquee.matematikk">Matematikk</span>
+    <span>•</span>
+    <span>UiB</span>
+    <span>•</span>
+    <span>ITØK</span>
+    <span>•</span>
+    <span>Bergen</span>
+    <span>•</span>
+    <span>Python</span>
+    <span>•</span>
+    <span data-i18n="marquee.fotball">Fotball</span>
+    <span>•</span>
+    <span data-i18n="marquee.kretsdommer">Kretsdommer</span>
+    <span>•</span>
+    <span data-i18n="marquee.forsvaret">Forsvaret</span>
+    <span>•</span>
+    <span data-i18n="marquee.matematikk">Matematikk</span>
+    <span>•</span>
+    <span>UiB</span>
+    <span>•</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="om">
+  <div class="section__inner">
+    <div class="about__grid">
+      <div class="about__text fade-in">
+        <div class="section__header">
+          <span class="section__label" data-i18n="about.label">Om meg</span>
+          <h2 class="section__title" data-i18n="about.title">Student, leder, problemløser</h2>
+          <p class="section__description" data-i18n="about.description">Ambisiøs student med bena godt plantet på jorden.</p>
+        </div>
+
+        <p data-i18n="about.p1">
+          Jeg er en <strong><span id="age-display">21</span> år gammel</strong> student ved Universitetet i Bergen, der jeg studerer
+          <strong>Informasjonsteknologi og Økonomi (ITØK)</strong>. Med bakgrunn fra Forsvaret og erfaring som
+          fotballdommer, privatveileder i matematikk, og bakerimedarbeider — trives jeg best når dagene er fulle.
+        </p>
+        <p data-i18n="about.p2">
+          Når jeg ikke er på forelesning eller trener, finner du meg som <strong>kretsdommer</strong> på fotballbaner
+          rundt Bergen, eller involvert i <strong>Enigma</strong> — ITØK-linjeforeningen. Engasjert, sosial, og alltid
+          klar for nye utfordringer.
+        </p>
+
+        <div class="about__stats">
+          <div class="stat">
+            <div class="stat__number" data-count="21" id="age-stat">21</div>
+            <div class="stat__label" data-i18n="about.stat1.label">År gammel</div>
+          </div>
+          <div class="stat">
+            <div class="stat__number">MSc</div>
+            <div class="stat__label" data-i18n="about.stat2.label">ITØK @ UiB</div>
+          </div>
+          <div class="stat">
+            <div class="stat__number">2024</div>
+            <div class="stat__label" data-i18n="about.stat3.label">Forsvaret fullført</div>
+          </div>
+          <div class="stat">
+            <div class="stat__number">NFF</div>
+            <div class="stat__label" data-i18n="about.stat4.label">Kretsdommer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about__visual fade-in">
+        <div class="about__image-frame">
+          <img src="./daniel.jpg" alt="Daniel Eskildsen" class="about__photo" loading="lazy" width="1080" height="1080">
+        </div>
+        <div class="about__image-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="erfaring" style="background: var(--color-surface-2);">
+  <div class="section__inner">
+    <div class="section__header fade-in">
+      <span class="section__label" data-i18n="exp.label">Erfaring</span>
+      <h2 class="section__title" data-i18n="exp.title">Variert arbeidserfaring</h2>
+      <p class="section__description" data-i18n="exp.description">Fra militæret til fotballbanen, fra bakeriet til mattetimer.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline__item fade-in">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date" data-i18n="exp.2.date">2024</div>
+          <div class="timeline__title" data-i18n="exp.2.title">Førstegangstjeneste</div>
+          <div class="timeline__org" data-i18n="exp.2.org">Forsvaret</div>
+          <div class="timeline__desc" data-i18n="exp.2.desc">
+            Fullført militærtjeneste med våpensertifisering og flåtevedlikehold. Utviklet disiplin, teamarbeid, og evne til å fungere under krevende forhold.
+          </div>
+          <div class="timeline__tags">
+            <span class="tag" data-i18n="exp.2.tag1">Militært</span>
+            <span class="tag" data-i18n="exp.2.tag2">Disiplin</span>
+            <span class="tag" data-i18n="exp.2.tag3">Teamarbeid</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item fade-in">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date" data-i18n="exp.3.date">Juni 2022 — nå</div>
+          <div class="timeline__title" data-i18n="exp.3.title">Bakerimedarbeider</div>
+          <div class="timeline__org" data-i18n="exp.3.org">Baker Brun Vestkanten</div>
+          <div class="timeline__desc" data-i18n="exp.3.desc">
+            Jobber med kundeservice, salg og daglig drift i et av Bergens mest kjente bakerier, og har erfaring med effektivitet, nøyaktighet og kundebehandling i høyt tempo.
+          </div>
+          <div class="timeline__tags">
+            <span class="tag" data-i18n="exp.3.tag1">Kundeservice</span>
+            <span class="tag" data-i18n="exp.3.tag2">Salg</span>
+            <span class="tag" data-i18n="exp.3.tag3">Bergen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item fade-in">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date" data-i18n="exp.4.date">September 2023 — nå</div>
+          <div class="timeline__title" data-i18n="exp.4.title">Privatlærer i Matematikk</div>
+          <div class="timeline__org" data-i18n="exp.4.org">Selvstendig</div>
+          <div class="timeline__desc" data-i18n="exp.4.desc">
+            Gir privatundervisning i matematikk for elever i ungdomsskole og videregående. Spesialisert i videregående matte.
+          </div>
+          <div class="timeline__tags">
+            <span class="tag" data-i18n="exp.4.tag1">Matematikk</span>
+            <span class="tag" data-i18n="exp.4.tag2">Undervisning</span>
+            <span class="tag" data-i18n="exp.4.tag3">Videregående</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item fade-in">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date" data-i18n="exp.1.date">Mars 2025 — nå</div>
+          <div class="timeline__title" data-i18n="exp.1.title">Kretsdommer</div>
+          <div class="timeline__org" data-i18n="exp.1.org">NFF Hordaland</div>
+          <div class="timeline__desc" data-i18n="exp.1.desc">
+            Dømmer ungdoms- og lokalkamper i Bergen og omegn. Ansvar for regeloverholdelse, konflikthåndtering og rask beslutningstaking under press.
+          </div>
+          <div class="timeline__tags">
+            <span class="tag" data-i18n="exp.1.tag1">Fotball</span>
+            <span class="tag" data-i18n="exp.1.tag2">NFF</span>
+            <span class="tag" data-i18n="exp.1.tag3">Lederskap</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline__item fade-in">
+        <div class="timeline__dot"></div>
+        <div class="timeline__card">
+          <div class="timeline__date" data-i18n="exp.5.date">Mars 2026 — nå</div>
+          <div class="timeline__title" data-i18n="exp.5.title">Fanzone-ansvarlig</div>
+          <div class="timeline__org" data-i18n="exp.5.org">Sportsklubben Brann</div>
+          <div class="timeline__desc" data-i18n="exp.5.desc">
+            Organiserer stemning og aktiviteter for supportere på Brann Stadion kampdager. Bidrar til å skape en engasjerende og inkluderende matchday-opplevelse.
+          </div>
+          <div class="timeline__tags">
+            <span class="tag" data-i18n="exp.5.tag1">SK Brann</span>
+            <span class="tag" data-i18n="exp.5.tag2">Events</span>
+            <span class="tag" data-i18n="exp.5.tag3">Supporter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="ferdigheter">
+  <div class="section__inner">
+    <div class="section__header fade-in">
+      <span class="section__label" data-i18n="skills.label">Ferdigheter</span>
+      <h2 class="section__title" data-i18n="skills.title">Teknisk & personlig</h2>
+      <p class="section__description" data-i18n="skills.description">Fra Python-programmering til kommunikasjon på fotballbanen.</p>
+    </div>
+
+    <div class="skills__grid">
+      <div class="skill-card fade-in">
+        <div class="skill-card__icon">
+          <i data-lucide="code-2" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="skill-card__title" data-i18n="skills.1.title">Programmering</h3>
+        <div class="skill-card__items">
+          <span class="skill-pill" data-i18n="skills.1.p1">Python</span>
+          <span class="skill-pill" data-i18n="skills.1.p2">Algoritmer</span>
+          <span class="skill-pill" data-i18n="skills.1.p3">Dataanalyse</span>
+          <span class="skill-pill" data-i18n="skills.1.p4">Git</span>
+          <span class="skill-pill" data-i18n="skills.1.p5">HTML/CSS</span>
+          <span class="skill-pill" data-i18n="skills.1.p6">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card__icon">
+          <i data-lucide="brain" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="skill-card__title" data-i18n="skills.2.title">Akademisk</h3>
+        <div class="skill-card__items">
+          <span class="skill-pill" data-i18n="skills.2.p1">Kalkulus</span>
+          <span class="skill-pill" data-i18n="skills.2.p2">Diskret matematikk</span>
+          <span class="skill-pill" data-i18n="skills.2.p3">Sannsynlighet</span>
+          <span class="skill-pill" data-i18n="skills.2.p4">Makroøkonomi</span>
+          <span class="skill-pill" data-i18n="skills.2.p5">Statistikk</span>
+          <span class="skill-pill" data-i18n="skills.2.p6">Økonomi</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card__icon">
+          <i data-lucide="shield" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="skill-card__title" data-i18n="skills.3.title">IT & Sikkerhet</h3>
+        <div class="skill-card__items">
+          <span class="skill-pill" data-i18n="skills.3.p1">Nettverkssikkerhet</span>
+          <span class="skill-pill" data-i18n="skills.3.p2">Datastrukturer</span>
+          <span class="skill-pill" data-i18n="skills.3.p3">VPN</span>
+          <span class="skill-pill" data-i18n="skills.3.p4">Cloud (GDrive, OneDrive)</span>
+          <span class="skill-pill" data-i18n="skills.3.p5">macOS/iOS</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card__icon">
+          <i data-lucide="trophy" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="skill-card__title" data-i18n="skills.4.title">Fotball & Sport</h3>
+        <div class="skill-card__items">
+          <span class="skill-pill" data-i18n="skills.4.p1">Kretsdommer NFF</span>
+          <span class="skill-pill" data-i18n="skills.4.p2">Regelkunnskap</span>
+          <span class="skill-pill" data-i18n="skills.4.p3">Konflikthåndtering</span>
+          <span class="skill-pill" data-i18n="skills.4.p4">Løping</span>
+          <span class="skill-pill" data-i18n="skills.4.p5">Styrketrening</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card__icon">
+          <i data-lucide="users" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="skill-card__title" data-i18n="skills.5.title">Personlig</h3>
+        <div class="skill-card__items">
+          <span class="skill-pill" data-i18n="skills.5.p1">Kommunikasjon</span>
+          <span class="skill-pill" data-i18n="skills.5.p2">Samarbeid</span>
+          <span class="skill-pill" data-i18n="skills.5.p3">Problemløsning</span>
+          <span class="skill-pill" data-i18n="skills.5.p4">Tidsstyring</span>
+          <span class="skill-pill" data-i18n="skills.5.p5">Lederskap</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card__icon">
+          <i data-lucide="globe" style="width:24px;height:24px"></i>
+        </div>
+        <h3 class="skill-card__title" data-i18n="skills.6.title">Språk</h3>
+        <div class="skill-card__items">
+          <span class="skill-pill" data-i18n="skills.6.p1">Norsk (morsmål)</span>
+          <span class="skill-pill" data-i18n="skills.6.p2">Engelsk (flytende)</span>
+          <span class="skill-pill" data-i18n="skills.6.p3">Tysk (grunnleggende)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="section" id="utdanning" style="background: var(--color-surface-2);">
+  <div class="section__inner">
+    <div class="section__header fade-in">
+      <span class="section__label" data-i18n="edu.label">Utdanning</span>
+      <h2 class="section__title" data-i18n="edu.title">Akademisk reise</h2>
+    </div>
+
+    <div class="education__card fade-in">
+      <div class="education__info">
+        <div class="education__info-label" data-i18n="edu.date">2025 — 2030</div>
+        <h3 class="education__degree" data-i18n="edu.degree">MSc Informasjonsteknologi og Økonomi</h3>
+        <p class="education__school" data-i18n="edu.school">Universitetet i Bergen (UiB)</p>
+
+        <div class="education__details">
+          <span class="education__detail">
+            <i data-lucide="map-pin" style="width:14px;height:14px"></i> <span data-i18n="edu.detail1">Bergen</span>
+          </span>
+          <span class="education__detail">
+            <i data-lucide="calendar" style="width:14px;height:14px"></i> <span data-i18n="edu.detail2">5 år integrert</span>
+          </span>
+          <span class="education__detail">
+            <i data-lucide="users" style="width:14px;height:14px"></i> <span data-i18n="edu.detail3">Enigma linjeforening</span>
+          </span>
+        </div>
+
+        <div class="education__courses">
+          <h4 data-i18n="edu.courses.title">Nøkkelfag</h4>
+          <div class="course-list">
+            <span class="tag" data-i18n="edu.course1">Makroøkonomi</span>
+            <span class="tag" data-i18n="edu.course2">Datastrukturer</span>
+            <span class="tag" data-i18n="edu.course3">Diskret Matematikk</span>
+            <span class="tag" data-i18n="edu.course4">Sannsynlighetsregning</span>
+            <span class="tag" data-i18n="edu.course5">Nettverkssikkerhet</span>
+            <span class="tag" data-i18n="edu.course6">Pengepolitikk</span>
+            <span class="tag" data-i18n="edu.course7">Realvalutakurser</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="education__visual">
+        <div class="education__video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/a8xN86rNrxw?si=hlMH_Sg5NwrILOT"
+            title="Om ITØK-studiet ved UiB"
+            data-i18n-title="edu.video.title"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+        <a href="https://www4.uib.no/program/informasjonsteknologi-og-okonomi-integrert-masterprogram-sivilingenior" target="_blank" rel="noopener noreferrer" class="btn btn--outline" style="align-self: flex-start;">
+          <i data-lucide="external-link" style="width:16px;height:16px"></i>
+          <span data-i18n="edu.cta">Les mer om ITØK</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="prosjekter">
+  <div class="section__inner">
+    <div class="section__header fade-in">
+      <span class="section__label" data-i18n="projects.label">Prosjekter</span>
+      <h2 class="section__title" data-i18n="projects.title">Hva jeg bygger</h2>
+      <p class="section__description" data-i18n="projects.description">Prosjekter jeg jobber med — fra webutvikling til dataanalyse.</p>
+    </div>
+
+    <div class="travel__grid">
+      <div class="travel-card fade-in">
+        <div class="travel-card__image">
+          <img src="https://images.unsplash.com/photo-1430232324554-8f4aebd06683?w=600&h=400&fit=crop" alt="Eskildsen Predictions" loading="lazy" width="600" height="400">
+        </div>
+        <div class="travel-card__body">
+          <p class="travel-card__city">Eskildsen Predictions</p>
+          <p class="travel-card__country">En nettside for AI-drevet fotballanalyse med kamp- og turneringsprediksjoner, statistiske vurderinger og datadrevne innsikter på tvers av flere ligaer.</p>
+          <a href="https://eskildsen.no/predictions/" target="_blank" rel="noopener noreferrer" class="btn btn--primary travel-card__action">Se nettsiden</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ACADEMIC INTERESTS ============ -->
+<section class="section" id="akademisk" style="background: var(--color-surface-2);">
+  <div class="section__inner">
+    <div class="section__header fade-in">
+      <span class="section__label" data-i18n="acad.label">Akademiske interesser</span>
+      <h2 class="section__title" data-i18n="acad.title">Faglig nysgjerrighet</h2>
+      <p class="section__description" data-i18n="acad.description">Temaer jeg fordyper meg i — fra pengepolitikk til algoritmeoptimering.</p>
+    </div>
+
+    <div class="academic__grid">
+      <div class="academic-card fade-in">
+        <div class="academic-card__type" data-i18n="acad.1.type">Makroøkonomi</div>
+        <div class="academic-card__title" data-i18n="acad.1.title">Pengepolitikk og rentedynamikk</div>
+        <div class="academic-card__meta" data-i18n="acad.1.meta">Norges Bank, inflasjonsstyring, Taylor-regelen</div>
+      </div>
+
+      <div class="academic-card fade-in">
+        <div class="academic-card__type" data-i18n="acad.2.type">Markedsanalyse</div>
+        <div class="academic-card__title" data-i18n="acad.2.title">Arbitrasje og markedsanalyse</div>
+        <div class="academic-card__meta" data-i18n="acad.2.meta">Verdipapiranalyse, aksjemarkeder, porteføljeoptimering</div>
+      </div>
+
+      <div class="academic-card fade-in">
+        <div class="academic-card__type" data-i18n="acad.3.type">Informatikk</div>
+        <div class="academic-card__title" data-i18n="acad.3.title">Algoritmer og datastrukturer</div>
+        <div class="academic-card__meta" data-i18n="acad.3.meta">Python-optimering, kompleksitetsanalyse, grafalgoritmer</div>
+      </div>
+
+      <div class="academic-card fade-in">
+        <div class="academic-card__type" data-i18n="acad.4.type">Matematikk</div>
+        <div class="academic-card__title" data-i18n="acad.4.title">Sannsynlighetsregning og statistikk</div>
+        <div class="academic-card__meta" data-i18n="acad.4.meta">Bayesiansk inferens, stokastiske prosesser, hypotesetesting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact-section" id="kontakt" style="background: transparent;">
+  <div class="section__inner">
+    <header class="section__header contact-header fade-in">
+      <p class="section__label" data-i18n="contact.label">Kontakt</p>
+      <h2 class="section__title" data-i18n="contact.title">Si hei</h2>
+      <p class="section__description" data-i18n="contact.description">Åpen for muligheter, samarbeid, og en god prat.</p>
+    </header>
+
+    <div class="contact-layout contact__grid">
+      <div class="contact-column contact-form-column fade-in">
+        <form class="contact-form contact__form contact__form--main" action="send-mail.php" method="POST">
+          <div class="form-group">
+            <label for="name" data-i18n="contact.form.name.label">Navn</label>
+            <input type="text" id="name" name="name" placeholder="Ditt navn" data-i18n-placeholder="contact.form.name.placeholder" minlength="2" maxlength="100" required>
+          </div>
+          <div class="form-group">
+            <label for="email" data-i18n="contact.form.email.label">E-post</label>
+            <input type="email" id="email" name="email" placeholder="din@epost.no" data-i18n-placeholder="contact.form.email.placeholder" maxlength="254" required>
+          </div>
+          <div class="form-group">
+            <label for="message" data-i18n="contact.form.message.label">Melding</label>
+            <textarea id="message" name="message" placeholder="Skriv en melding..." data-i18n-placeholder="contact.form.message.placeholder" minlength="10" maxlength="2000" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">
+            <i data-lucide="send" style="width:16px;height:16px"></i>
+            <span data-i18n="contact.form.submit">Send melding</span>
+          </button>
+        </form>
+
+        <div class="contact-links-row">
+          <a
+            href="mailto:daniel@eskildsen.no"
+            class="contact-link-card"
+          >
+            <span class="contact-link-icon email-icon" aria-hidden="true">@</span>
+            <span class="contact-link-text">
+              <span class="contact-link-label" data-i18n="contact.booking.link.email">E-post</span>
+              <span class="contact-link-username">daniel@eskildsen.no</span>
+            </span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/danieskild"
+            target="_blank"
+            rel="noreferrer"
+            class="contact-link-card"
+          >
+            <span class="contact-link-icon linkedin-icon" aria-hidden="true">in</span>
+            <span class="contact-link-text">
+              <span class="contact-link-label" data-i18n="contact.booking.link.linkedin">LinkedIn</span>
+              <span class="contact-link-username">Daniel Eskildsen</span>
+            </span>
+          </a>
+
+          <a
+            href="https://github.com/danieskild"
+            target="_blank"
+            rel="noreferrer"
+            class="contact-link-card"
+          >
+            <span class="contact-link-icon github-icon" aria-hidden="true">GH</span>
+            <span class="contact-link-text">
+              <span class="contact-link-label" data-i18n="contact.booking.link.github">GitHub</span>
+              <span class="contact-link-username">danieskild</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-column contact-booking-column fade-in">
+        <h3 class="booking-title" data-i18n="contact.booking.title">Book en prat</h3>
+        <div class="booking-box" data-theme-dependent>
+          <div class="tidycal-embed" data-path="danieskild"></div>
+          <script src="https://asset-tidycal.b-cdn.net/js/embed.js" async></script>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-section marquee-section--compact">
+  <div class="marquee-track">
+    <span>ITØK</span>
+    <span>•</span>
+    <span>Bergen</span>
+    <span>•</span>
+    <span>Python</span>
+    <span>•</span>
+    <span data-i18n="marquee.fotball">Fotball</span>
+    <span>•</span>
+    <span data-i18n="marquee.kretsdommer">Kretsdommer</span>
+    <span>•</span>
+    <span data-i18n="marquee.forsvaret">Forsvaret</span>
+    <span>•</span>
+    <span data-i18n="marquee.matematikk">Matematikk</span>
+    <span>•</span>
+    <span>UiB</span>
+    <span>•</span>
+    <span>ITØK</span>
+    <span>•</span>
+    <span>Bergen</span>
+    <span>•</span>
+    <span>Python</span>
+    <span>•</span>
+    <span data-i18n="marquee.fotball">Fotball</span>
+    <span>•</span>
+    <span data-i18n="marquee.kretsdommer">Kretsdommer</span>
+    <span>•</span>
+    <span data-i18n="marquee.forsvaret">Forsvaret</span>
+    <span>•</span>
+    <span data-i18n="marquee.matematikk">Matematikk</span>
+    <span>•</span>
+    <span>UiB</span>
+    <span>•</span>
+    <span>ITØK</span>
+    <span>•</span>
+    <span>Bergen</span>
+    <span>•</span>
+    <span>Python</span>
+    <span>•</span>
+    <span data-i18n="marquee.fotball">Fotball</span>
+    <span>•</span>
+    <span data-i18n="marquee.kretsdommer">Kretsdommer</span>
+    <span>•</span>
+    <span data-i18n="marquee.forsvaret">Forsvaret</span>
+    <span>•</span>
+    <span data-i18n="marquee.matematikk">Matematikk</span>
+    <span>•</span>
+    <span>UiB</span>
+    <span>•</span>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__left">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true">
+        <rect width="36" height="36" rx="8" fill="currentColor" opacity="0.1"/>
+        <path d="M8 8h8c5.5 0 10 4.5 10 10s-4.5 10-10 10H8V8z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M22 8h6M22 18h6M22 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span data-i18n="footer.copy">&copy; 2026 Daniel Eskildsen. Bergen, Norge.</span>
+    </div>
+    <div class="footer__right">
+      <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">
+        Created with love and affection (and AI) 
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script type="module">
+import * as THREE from 'three';
+
+// ========= THREE.JS PARTICLE MESH BACKGROUND =========
+(function initBackground() {
+  const canvas = document.getElementById('bg-canvas');
+  const reducedMode =
+    matchMedia('(pointer: coarse)').matches ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 6);
+
+  if (!canvas) return;
+
+  if (reducedMode) {
+    canvas.style.opacity = '0.35';
+  }
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  // Particles
+  const particleCount = reducedMode ? 220 : 800;
+  const positions = new Float32Array(particleCount * 3);
+  const velocities = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount * 3; i += 3) {
+    positions[i]     = (Math.random() - 0.5) * 12;
+    positions[i + 1] = (Math.random() - 0.5) * 12;
+    positions[i + 2] = (Math.random() - 0.5) * 8;
+    velocities[i]     = (Math.random() - 0.5) * 0.002;
+    velocities[i + 1] = (Math.random() - 0.5) * 0.002;
+    velocities[i + 2] = (Math.random() - 0.5) * 0.001;
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const material = new THREE.PointsMaterial({
+    size: 0.025,
+    color: new THREE.Color(0x4d7cff),
+    transparent: true,
+    opacity: 0.6,
+    sizeAttenuation: true
+  });
+
+  const particles = new THREE.Points(geometry, material);
+  scene.add(particles);
+
+  // Mesh lines between nearby particles
+  const linesMaterial = new THREE.LineBasicMaterial({
+    color: 0x4d7cff,
+    transparent: true,
+    opacity: 0.08
+  });
+
+  let linesGeometry = new THREE.BufferGeometry();
+  const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
+  scene.add(linesMesh);
+  let frameCounter = 0;
+
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const pos = geometry.attributes.position.array;
+    for (let i = 0; i < pos.length; i += 3) {
+      pos[i]     += velocities[i];
+      pos[i + 1] += velocities[i + 1];
+      pos[i + 2] += velocities[i + 2];
+
+      // Bounce
+      if (Math.abs(pos[i]) > 6) velocities[i] *= -1;
+      if (Math.abs(pos[i + 1]) > 6) velocities[i + 1] *= -1;
+      if (Math.abs(pos[i + 2]) > 4) velocities[i + 2] *= -1;
+    }
+    geometry.attributes.position.needsUpdate = true;
+
+    // Rebuild line mesh less frequently on lower-power devices.
+    frameCounter += 1;
+    const lineUpdateInterval = reducedMode ? 3 : 2;
+    if (frameCounter % lineUpdateInterval === 0) {
+      const linePositions = [];
+      const maxDist = reducedMode ? 0.9 : 1.2;
+      const neighborWindow = reducedMode ? 10 : 30;
+
+      for (let i = 0; i < particleCount; i++) {
+        for (let j = i + 1; j < Math.min(i + neighborWindow, particleCount); j++) {
+          const dx = pos[i*3] - pos[j*3];
+          const dy = pos[i*3+1] - pos[j*3+1];
+          const dz = pos[i*3+2] - pos[j*3+2];
+          const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+          if (dist < maxDist) {
+            linePositions.push(pos[i*3], pos[i*3+1], pos[i*3+2]);
+            linePositions.push(pos[j*3], pos[j*3+1], pos[j*3+2]);
+          }
+        }
+      }
+
+      linesGeometry.dispose();
+      linesGeometry = new THREE.BufferGeometry();
+      linesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+      linesMesh.geometry = linesGeometry;
+    }
+
+    // Mouse-driven rotation
+    particles.rotation.y += (mouseX * 0.3 - particles.rotation.y) * 0.02;
+    particles.rotation.x += (mouseY * 0.3 - particles.rotation.x) * 0.02;
+    linesMesh.rotation.copy(particles.rotation);
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // Update particle color based on theme
+  function updateThemeColors() {
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    material.color.set(isDark ? 0x4d7cff : 0x3358d4);
+    material.opacity = isDark ? 0.6 : 0.4;
+    linesMaterial.color.set(isDark ? 0x4d7cff : 0x3358d4);
+    linesMaterial.opacity = isDark ? 0.08 : 0.05;
+  }
+
+  const observer = new MutationObserver(updateThemeColors);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+
+<script>
+// ========= INITIALIZE LUCIDE =========
+lucide.createIcons();
+
+// ========= LOADING SCREEN =========
+function hideLoader() {
+  const loader = document.getElementById('loader');
+  if (loader) loader.classList.add('done');
+}
+
+window.addEventListener('load', () => {
+  setTimeout(hideLoader, 800);
+});
+
+window.addEventListener('pageshow', () => {
+  setTimeout(hideLoader, 100);
+});
+
+if (document.readyState !== 'loading') {
+  setTimeout(hideLoader, 1600);
+} else {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 1600));
+}
+
+setTimeout(hideLoader, 5000);
+
+// ========= SPLITTING.JS =========
+if (typeof Splitting !== 'undefined') {
+  Splitting();
+}
+
+// ========= DARK / LIGHT TOGGLE =========
+(function(){
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+  function updateIcon() {
+    if (!toggle) return;
+    toggle.innerHTML = theme === 'dark'
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const dict = (typeof translations !== 'undefined' && typeof currentLang !== 'undefined') ? translations[currentLang] : null;
+    const label = dict
+      ? (theme === 'dark' ? dict['theme.toggle.dark'] : dict['theme.toggle.light'])
+      : 'Bytt til ' + (theme === 'dark' ? 'lyst' : 'mørkt') + ' modus';
+    toggle.setAttribute('aria-label', label);
+  }
+  updateIcon();
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      updateIcon();
+    });
+  }
+})();
+
+// ========= NAVIGATION SCROLL BEHAVIOR =========
+(function(){
+  const nav = document.getElementById('nav');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    if (currentScroll > 100) {
+      nav.classList.add('nav--scrolled');
+      if (currentScroll > lastScroll && currentScroll > 400) {
+        nav.classList.add('nav--hidden');
+      } else {
+        nav.classList.remove('nav--hidden');
+      }
+    } else {
+      nav.classList.remove('nav--scrolled');
+      nav.classList.remove('nav--hidden');
+    }
+    lastScroll = currentScroll;
+  });
+})();
+
+// ========= MOBILE MENU =========
+(function(){
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+  }
+})();
+
+// ========= CUSTOM CURSOR =========
+(function(){
+  const cursor = document.getElementById('cursor');
+  if (!cursor || !matchMedia('(hover: hover)').matches) return;
+
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  document.querySelectorAll('a, button, [role="button"], .skill-card, .timeline__card, .travel-card, .academic-card, .contact__channel').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+})();
+
+// ========= SMOOTH SCROLL FOR NAV LINKS =========
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ========= CONTACT FORM SUBMIT =========
+(function () {
+  const form = document.querySelector('.contact__form');
+  if (!form) return;
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn ? submitBtn.querySelector('[data-i18n="contact.form.submit"]') : null;
+  if (!submitBtn || !submitLabel) return;
+
+  const defaultBackground = submitBtn.style.background;
+
+  function getSubmitText() {
+    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
+      || document.documentElement.getAttribute('data-lang') === 'en';
+    return isEnglish ? 'Send message' : 'Send melding';
+  }
+
+  function getSentText() {
+    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
+      || document.documentElement.getAttribute('data-lang') === 'en';
+    return isEnglish ? 'Sent!' : 'Sendt!';
+  }
+
+  function resetButtonState() {
+    submitBtn.disabled = false;
+    submitBtn.style.background = defaultBackground;
+    submitLabel.textContent = getSubmitText();
+  }
+
+  function getValidationMessages() {
+    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
+      || document.documentElement.getAttribute('data-lang') === 'en';
+
+    if (isEnglish) {
+      return {
+        name_required: 'Name is required.',
+        name_short: 'Name must be at least 2 characters.',
+        name_long: 'Name is too long (max 100 characters).',
+        email_required: 'Email is required.',
+        email_invalid: 'Please enter a valid email address.',
+        message_required: 'Message is required.',
+        message_short: 'Message must be at least 10 characters.',
+        message_long: 'Message is too long (max 2000 characters).',
+      };
+    }
+
+    return {
+      name_required: 'Navn er påkrevd.',
+      name_short: 'Navn må være minst 2 tegn.',
+      name_long: 'Navn er for langt (maks 100 tegn).',
+      email_required: 'E-post er påkrevd.',
+      email_invalid: 'Skriv inn en gyldig e-postadresse.',
+      message_required: 'Melding er påkrevd.',
+      message_short: 'Meldingen må være minst 10 tegn.',
+      message_long: 'Meldingen er for lang (maks 2000 tegn).',
+    };
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const isEnglish = document.documentElement.getAttribute('lang') === 'en'
+      || document.documentElement.getAttribute('data-lang') === 'en';
+    const validationMessages = getValidationMessages();
+
+    const nameInput = form.querySelector('#name');
+    const emailInput = form.querySelector('#email');
+    const messageInput = form.querySelector('#message');
+
+    if (!nameInput || !emailInput || !messageInput) return;
+
+    nameInput.value = nameInput.value.trim();
+    emailInput.value = emailInput.value.trim();
+    messageInput.value = messageInput.value.trim();
+
+    if (!nameInput.value) {
+      alert(validationMessages.name_required);
+      nameInput.focus();
+      return;
+    }
+
+    if (nameInput.value.length < 2) {
+      alert(validationMessages.name_short);
+      nameInput.focus();
+      return;
+    }
+
+    if (!emailInput.value) {
+      alert(validationMessages.email_required);
+      emailInput.focus();
+      return;
+    }
+
+    if (!emailInput.checkValidity()) {
+      alert(validationMessages.email_invalid);
+      emailInput.focus();
+      return;
+    }
+
+    if (!messageInput.value) {
+      alert(validationMessages.message_required);
+      messageInput.focus();
+      return;
+    }
+
+    if (messageInput.value.length < 10) {
+      alert(validationMessages.message_short);
+      messageInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(form.action || 'send-mail.php', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || payload.status !== 'ok') {
+        if (payload.code === 'validation_error' && payload.errors) {
+          const firstErrorCode = Object.values(payload.errors)[0];
+          const firstErrorMessage = validationMessages[firstErrorCode] || (isEnglish ? 'Validation failed.' : 'Valideringen feilet.');
+          throw new Error(firstErrorMessage);
+        }
+
+        throw new Error(payload.message || (isEnglish ? 'Could not send message.' : 'Kunne ikke sende meldingen.'));
+      }
+
+      form.reset();
+      submitLabel.textContent = getSentText();
+      submitBtn.style.background = 'var(--color-success)';
+      setTimeout(resetButtonState, 2500);
+    } catch (error) {
+      const fallbackMessage = isEnglish
+        ? 'Could not send message right now. Please try again shortly.'
+        : 'Kunne ikke sende melding akkurat nå. Prøv igjen om litt.';
+
+      alert(error instanceof Error && error.message ? error.message : fallbackMessage);
+      resetButtonState();
+    }
+  });
+})();
+
+// ========= CALCULATE AGE FROM BIRTHDAY =========
+(function () {
+  const birthDate = new Date(2004, 8, 8); // September 8, 2004 (month is 0-indexed)
+  
+  function calculateAge() {
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age;
+  }
+  
+  function updateAge() {
+    const age = calculateAge();
+    // Update all age display elements (both Norwegian and English versions)
+    document.querySelectorAll('[id^="age-display"]').forEach(el => {
+      if (el.textContent !== String(age)) {
+        el.textContent = age;
+      }
+    });
+    const ageStat = document.getElementById('age-stat');
+    if (ageStat && ageStat.textContent !== String(age)) ageStat.textContent = age;
+  }
+  
+  // Update on page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateAge);
+  } else {
+    updateAge();
+  }
+  
+  // Re-run after language toggles replace i18n HTML.
+  window.addEventListener('languagechange', updateAge);
+})();
+
+// ========= MATCH BOOKING HEIGHT TO CONTACT FORM COLUMN =========
+(function () {
+  const mediaQuery = window.matchMedia('(min-width: 768px)');
+  const leftColumn = document.querySelector('.contact-form-column');
+  const bookingBox = document.querySelector('.contact-booking-column .booking-box');
+  const tidycalEmbed = bookingBox ? bookingBox.querySelector('.tidycal-embed') : null;
+
+  if (!leftColumn || !bookingBox || !tidycalEmbed) return;
+
+  function parsePx(value) {
+    const parsed = Number.parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
+  function updateBookingEmbedHeight() {
+    if (!mediaQuery.matches) {
+      tidycalEmbed.style.height = '';
+      tidycalEmbed.style.overflow = '';
+      return;
+    }
+
+    const leftColumnBottom = leftColumn.getBoundingClientRect().bottom;
+    const bookingBoxTop = bookingBox.getBoundingClientRect().top;
+    const styles = window.getComputedStyle(bookingBox);
+
+    const verticalChrome =
+      parsePx(styles.paddingTop) +
+      parsePx(styles.paddingBottom) +
+      parsePx(styles.borderTopWidth) +
+      parsePx(styles.borderBottomWidth);
+
+    const targetHeight = Math.floor(leftColumnBottom - bookingBoxTop - verticalChrome);
+    tidycalEmbed.style.height = `${Math.max(260, targetHeight)}px`;
+    tidycalEmbed.style.overflow = 'auto';
+  }
+
+  window.addEventListener('resize', updateBookingEmbedHeight);
+  if (typeof mediaQuery.addEventListener === 'function') {
+    mediaQuery.addEventListener('change', updateBookingEmbedHeight);
+  } else if (typeof mediaQuery.addListener === 'function') {
+    mediaQuery.addListener(updateBookingEmbedHeight);
+  }
+  window.addEventListener('load', updateBookingEmbedHeight);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(updateBookingEmbedHeight);
+    observer.observe(leftColumn);
+  }
+
+  requestAnimationFrame(updateBookingEmbedHeight);
+  setTimeout(updateBookingEmbedHeight, 500);
+})();
+
+// ========= FALLBACK SCROLL ANIMATIONS (for browsers without animation-timeline) =========
+if (!CSS.supports('animation-timeline: scroll()')) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.clipPath = 'none';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in, .reveal-up').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+    observer.observe(el);
+  });
+}
+</script>
+
+</body>
+</html>
