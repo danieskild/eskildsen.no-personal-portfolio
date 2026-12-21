@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/publiser.py)",
+      "Bash(python3 scripts/publiser.py --diff)",
+      "Bash(python3 scripts/forhandsvis.py)"
+    ],
+    "ask": [
+      "Bash(python3 scripts/publiser.py --ja:*)",
+      "Bash(python3 scripts/publiser.py --gjenopprett:*)"
+    ],
+    "deny": [
+      "Bash(security:*)",
+      "Bash(scripts/askpass.sh:*)",
+      "Bash(./scripts/askpass.sh:*)"
+    ]
+  }
+}
