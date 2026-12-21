@@ -24,7 +24,7 @@ class Planlegg(unittest.TestCase):
 
     def test_private_filer_er_aldri_med(self):
         for fil in ("CLAUDE.md", ".env", ".claude/settings.json", "scripts/synk.py", "bilder/.env",
-                    "finance.html", "beholdning.csv", "market-data.php", "predictions/index.html"):
+                    "beholdning.csv", "sendmail.php", "onewebmedia/bilde.jpg"):
             self.assertFalse(synk.er_nettside(fil), fil)
         for fil in ("index.html", "send-mail.php", "sitemap.xml", "bilder/meg.jpg"):
             self.assertTrue(synk.er_nettside(fil), fil)

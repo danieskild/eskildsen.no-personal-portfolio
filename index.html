@@ -42,8 +42,7 @@ Personlig nettside for Daniel Eskildsen
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.0/examples/jsm/"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js"
   }
 }
 </script>
@@ -54,10 +53,10 @@ Personlig nettside for Daniel Eskildsen
 
 <!-- Stylesheets -->
 <link rel="stylesheet" href="./base.css">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=20261222">
 
 <!-- i18n -->
-<script src="./i18n.js?v=20261221"></script>
+<script src="./i18n.js?v=20261222"></script>
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -113,6 +112,7 @@ Personlig nettside for Daniel Eskildsen
     <li><a href="#erfaring" data-i18n="nav.experience">Erfaring</a></li>
     <li><a href="#ferdigheter" data-i18n="nav.skills">Ferdigheter</a></li>
     <li><a href="#utdanning" data-i18n="nav.education">Utdanning</a></li>
+    <li><a href="#prosjekter" data-i18n="nav.projects">Prosjekter</a></li>
     <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
   </ul>
 
@@ -135,6 +135,7 @@ Personlig nettside for Daniel Eskildsen
   <a href="#erfaring" class="mobile-menu__link" data-i18n="nav.experience">Erfaring</a>
   <a href="#ferdigheter" class="mobile-menu__link" data-i18n="nav.skills">Ferdigheter</a>
   <a href="#utdanning" class="mobile-menu__link" data-i18n="nav.education">Utdanning</a>
+  <a href="#prosjekter" class="mobile-menu__link" data-i18n="nav.projects">Prosjekter</a>
   <a href="#kontakt" class="mobile-menu__link" data-i18n="nav.contact">Kontakt</a>
   <button class="mobile-lang-toggle" onclick="toggleLanguage(); document.getElementById('hamburger').classList.remove('active'); document.getElementById('mobileMenu').classList.remove('active');">English</button>
 </div>
@@ -505,6 +506,33 @@ Personlig nettside for Daniel Eskildsen
         <a href="https://www4.uib.no/program/informasjonsteknologi-og-okonomi-integrert-masterprogram-sivilingenior" target="_blank" rel="noopener noreferrer" class="btn btn--outline" style="align-self: flex-start;">
           <i data-lucide="external-link" style="width:16px;height:16px"></i>
           <span data-i18n="edu.cta">Les mer om ITØK</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="prosjekter">
+  <div class="section__inner">
+    <div class="section__header fade-in">
+      <span class="section__label" data-i18n="projects.label">Prosjekter</span>
+      <h2 class="section__title" data-i18n="projects.title">Nytt prosjekt</h2>
+    </div>
+
+    <div class="project-card fade-in">
+      <img src="./matte-med-daniel.png" alt="" class="project-card__image" loading="lazy" width="1200" height="630">
+      <div class="project-card__body">
+        <h3 class="project-card__title" data-i18n="projects.1.title">Matte med Daniel</h3>
+        <p class="project-card__desc" data-i18n="projects.1.desc">Privatundervisning i matematikk, én til én, fra 8. trinn til R2. Hver elev får sin egen elevside med timer, oppsummeringer, lekser og øvingsoppgaver, og en plan fram mot prøver og eksamener.</p>
+        <div class="project-card__tags">
+          <span class="tag" data-i18n="projects.1.tag1">Matematikk</span>
+          <span class="tag" data-i18n="projects.1.tag2">Undervisning</span>
+          <span class="tag" data-i18n="projects.1.tag3">Webutvikling</span>
+        </div>
+        <a href="https://classes.eskildsen.no" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          <i data-lucide="external-link" style="width:16px;height:16px"></i>
+          <span data-i18n="projects.1.cta">Besøk classes.eskildsen.no</span>
         </a>
       </div>
     </div>
@@ -957,7 +985,7 @@ if (typeof Splitting !== 'undefined') {
     cursor.style.top = e.clientY + 'px';
   });
 
-  document.querySelectorAll('a, button, [role="button"], .skill-card, .timeline__card, .travel-card, .academic-card, .contact__channel').forEach(el => {
+  document.querySelectorAll('a, button, [role="button"], .skill-card, .timeline__card, .project-card, .academic-card').forEach(el => {
     el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
     el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
   });
