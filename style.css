@@ -1088,15 +1088,18 @@ a:hover {
     border: 0;
   }
 
-  .contact-booking-column .booking-box {
-    margin-top: 0;
-    flex: 1 1 auto;
-    min-height: 0;
+}
+
+/* Boksen er like høy som skjemaet ved siden av. TidyCal styrer høyden på
+   kalenderen selv, så det er boksen som scroller. */
+@media (min-width: 769px) {
+  .contact-booking-column {
+    position: relative;
   }
 
-  .contact-booking-column .booking-box iframe {
-    min-height: 0;
-    height: 100%;
+  .contact-booking-column .booking-box {
+    position: absolute;
+    inset: 0;
   }
 }
 
@@ -1167,23 +1170,13 @@ a:hover {
   border: 1px solid var(--border-light, var(--color-divider));
   padding: var(--space-3);
   background-color: var(--surface-light, var(--color-surface));
-  overflow: hidden;
-}
-
-.booking-box .tidycal-embed {
-  width: 100%;
-  height: 500px;
-}
-
-.booking-box .tidycal-embed iframe {
-  width: 100% !important;
-  height: 100% !important;
-  border: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .booking-box iframe {
   width: 100%;
-  min-height: 0;
   border: 0;
 }
 
@@ -1312,24 +1305,7 @@ html[data-theme="dark"] #kontakt .contact-link-card:focus-visible {
   .booking-box {
     padding: var(--space-2);
     margin-top: var(--space-4);
-  }
-
-  .booking-box .tidycal-embed {
-    height: 420px;
-  }
-
-  .booking-box iframe {
-    min-height: 420px;
-  }
-}
-
-@media (max-width: 480px) {
-  .booking-box .tidycal-embed {
-    height: 360px;
-  }
-
-  .booking-box iframe {
-    min-height: 360px;
+    height: min(560px, 75vh);
   }
 }
 
