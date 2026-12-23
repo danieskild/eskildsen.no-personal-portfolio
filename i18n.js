@@ -21,7 +21,7 @@ const translations = {
 
     // Marquee
     "marquee.fotball": "Fotball",
-    "marquee.kretsdommer": "Kretsdommer",
+    "marquee.brann": "Brann",
     "marquee.forsvaret": "Forsvaret",
     "marquee.matematikk": "Matematikk",
 
@@ -30,11 +30,11 @@ const translations = {
     "about.title": "Student, leder, problemløser",
     "about.description": "Ambisiøs student med bena godt plantet på jorden.",
     "about.p1": "Jeg er en <strong><span id='age-display'>22</span> år gammel</strong> student ved Universitetet i Bergen, der jeg studerer <strong>informasjonsteknologi og økonomi (ITØK)</strong>. Med bakgrunn fra Forsvaret og erfaring som lærervikar, privatlærer i matematikk, fotballdommer og bakerimedarbeider trives jeg best når dagene er fulle.",
-    "about.p2": "Når jeg ikke er på forelesning eller trener, finner du meg på <strong>Brann Stadion</strong> som Fanzone-ansvarlig, eller i <strong>Enigma</strong>, linjeforeningen for ITØK. Engasjert, sosial og alltid klar for nye utfordringer.",
+    "about.p2": "Når jeg ikke er på forelesning eller trener, finner du meg på <strong>Brann Stadion</strong> som Fanzone-ansvarlig, eller i gang med privattimer i matte. Engasjert, sosial og alltid klar for nye utfordringer.",
     "about.stat1.label": "År gammel",
     "about.stat2.label": "ITØK @ UiB",
     "about.stat3.label": "Forsvaret fullført",
-    "about.stat4.label": "Kretsdommer",
+    "about.stat4.label": "Fanzone-ansvarlig",
 
     // Experience
     "exp.label": "Erfaring",
@@ -68,7 +68,7 @@ const translations = {
     "exp.4.date": "Mars 2025 – desember 2026",
     "exp.4.title": "Kretsdommer",
     "exp.4.org": "NFF Hordaland",
-    "exp.4.desc": "Startet som rekruttdommer og ble kretsdommer i desember 2025. Dømte kamper opp til G19 3. divisjon, og var assistentdommer i G16 1. divisjon.",
+    "exp.4.desc": "Startet som rekruttdommer og ble kretsdommer i desember 2025. Dømte kamper opp til G19 3. divisjon, og var assistentdommer i G16 1. divisjon. Har nå pause fra dømmingen.",
     "exp.4.tag1": "Fotball",
     "exp.4.tag2": "NFF",
     "exp.4.tag3": "Lederskap",
@@ -97,21 +97,13 @@ const translations = {
     "exp.7.tag2": "Teamarbeid",
     "exp.7.tag3": "Samband",
 
-    "exp.8.date": "September 2023 – januar 2024",
-    "exp.8.title": "Mentor i matematikk",
-    "exp.8.org": "Mentor Norge",
-    "exp.8.desc": "Hjalp en elev på 10. trinn med å løfte karakteren i matematikk fra 3 til 5, med tilpassede opplegg og tett oppfølging.",
-    "exp.8.tag1": "Matematikk",
-    "exp.8.tag2": "Mentor",
-    "exp.8.tag3": "10. trinn",
-
-    "exp.9.date": "Juni 2022 – nå",
-    "exp.9.title": "Bakerimedarbeider",
-    "exp.9.org": "Baker Brun Vestkanten",
-    "exp.9.desc": "Jobber med salg og kundeservice. Butikken ble årets Baker Brun-butikk i 2024 og månedens butikk flere ganger, og jeg ble Vestkanten-ambassadør i 2023.",
-    "exp.9.tag1": "Salg",
-    "exp.9.tag2": "Kundeservice",
-    "exp.9.tag3": "Årets butikk 2024",
+    "exp.8.date": "Juni 2022 – nå",
+    "exp.8.title": "Bakerimedarbeider",
+    "exp.8.org": "Baker Brun Vestkanten",
+    "exp.8.desc": "Jobber med salg og kundeservice. Butikken ble årets Baker Brun-butikk i 2024 og månedens butikk flere ganger, og jeg ble Vestkanten-ambassadør i 2023.",
+    "exp.8.tag1": "Salg",
+    "exp.8.tag2": "Kundeservice",
+    "exp.8.tag3": "Årets butikk 2024",
 
     // Skills
     "skills.label": "Ferdigheter",
@@ -139,7 +131,7 @@ const translations = {
     "skills.3.p4": "KI-verktøy",
 
     "skills.4.title": "Fotball og sport",
-    "skills.4.p1": "Kretsdommer NFF",
+    "skills.4.p1": "Fotballdømming",
     "skills.4.p2": "Regelkunnskap",
     "skills.4.p3": "Konflikthåndtering",
     "skills.4.p4": "Løping",
@@ -165,7 +157,6 @@ const translations = {
     "edu.school": "Universitetet i Bergen (UiB)",
     "edu.detail1": "Bergen",
     "edu.detail2": "5 år integrert",
-    "edu.detail3": "Enigma linjeforening",
     "edu.courses.title": "Nøkkelfag",
     "edu.course1": "Programmering i Python",
     "edu.course2": "Mikroøkonomi",
@@ -265,7 +256,7 @@ const translations = {
 
     // Marquee
     "marquee.fotball": "Football",
-    "marquee.kretsdommer": "Referee",
+    "marquee.brann": "Brann",
     "marquee.forsvaret": "Military",
     "marquee.matematikk": "Mathematics",
 
@@ -274,11 +265,11 @@ const translations = {
     "about.title": "Student, leader, problem solver",
     "about.description": "Ambitious student with both feet firmly on the ground.",
     "about.p1": "I'm a <strong><span id='age-display-en'>22</span>-year-old</strong> student at the University of Bergen, studying <strong>Information Technology and Economics (ITØK)</strong>. With a background from the military and experience as a supply teacher, private math tutor, football referee and sales associate, I thrive when my days are full.",
-    "about.p2": "When I'm not in lectures or at the gym, you'll find me at <strong>Brann Stadium</strong> as Fanzone Coordinator, or in <strong>Enigma</strong>, the ITØK student association. Engaged, social and always ready for new challenges.",
+    "about.p2": "When I'm not in lectures or at the gym, you'll find me at <strong>Brann Stadium</strong> as Fanzone Coordinator, or tutoring students in math. Engaged, social and always ready for new challenges.",
     "about.stat1.label": "Years old",
     "about.stat2.label": "ITØK @ UiB",
     "about.stat3.label": "Military service completed",
-    "about.stat4.label": "District referee",
+    "about.stat4.label": "Fanzone Coordinator",
 
     // Experience
     "exp.label": "Experience",
@@ -312,7 +303,7 @@ const translations = {
     "exp.4.date": "March 2025 – December 2026",
     "exp.4.title": "District Referee",
     "exp.4.org": "NFF Hordaland",
-    "exp.4.desc": "Started as a recruit referee and became a district referee in December 2025. Refereed matches up to boys' U19 division 3, and was assistant referee in boys' U16 division 1.",
+    "exp.4.desc": "Started as a recruit referee and became a district referee in December 2025. Refereed matches up to boys' U19 division 3, and was assistant referee in boys' U16 division 1. Currently taking a break from refereeing.",
     "exp.4.tag1": "Football",
     "exp.4.tag2": "NFF",
     "exp.4.tag3": "Leadership",
@@ -341,21 +332,13 @@ const translations = {
     "exp.7.tag2": "Teamwork",
     "exp.7.tag3": "Communications",
 
-    "exp.8.date": "September 2023 – January 2024",
-    "exp.8.title": "Math Mentor",
-    "exp.8.org": "Mentor Norge",
-    "exp.8.desc": "Helped a 10th grade student raise their math grade from 3 to 5 (out of 6), with tailored plans and close follow-up.",
-    "exp.8.tag1": "Mathematics",
-    "exp.8.tag2": "Mentoring",
-    "exp.8.tag3": "10th grade",
-
-    "exp.9.date": "June 2022 – present",
-    "exp.9.title": "Sales Associate",
-    "exp.9.org": "Baker Brun Vestkanten",
-    "exp.9.desc": "Working with sales and customer service. The store was named Baker Brun store of the year in 2024 and store of the month several times, and I became a Vestkanten ambassador in 2023.",
-    "exp.9.tag1": "Sales",
-    "exp.9.tag2": "Customer service",
-    "exp.9.tag3": "Store of the year 2024",
+    "exp.8.date": "June 2022 – present",
+    "exp.8.title": "Sales Associate",
+    "exp.8.org": "Baker Brun Vestkanten",
+    "exp.8.desc": "Working with sales and customer service. The store was named Baker Brun store of the year in 2024 and store of the month several times, and I became a Vestkanten ambassador in 2023.",
+    "exp.8.tag1": "Sales",
+    "exp.8.tag2": "Customer service",
+    "exp.8.tag3": "Store of the year 2024",
 
     // Skills
     "skills.label": "Skills",
@@ -383,7 +366,7 @@ const translations = {
     "skills.3.p4": "AI Tools",
 
     "skills.4.title": "Football and Sports",
-    "skills.4.p1": "District Referee NFF",
+    "skills.4.p1": "Refereeing",
     "skills.4.p2": "Rule Knowledge",
     "skills.4.p3": "Conflict Management",
     "skills.4.p4": "Running",
@@ -409,7 +392,6 @@ const translations = {
     "edu.school": "University of Bergen (UiB)",
     "edu.detail1": "Bergen",
     "edu.detail2": "5-year integrated",
-    "edu.detail3": "Enigma student association",
     "edu.courses.title": "Key Courses",
     "edu.course1": "Python Programming",
     "edu.course2": "Microeconomics",
